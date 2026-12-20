@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEAT ROYALE · 双子塔与武器检视</title>
+<meta name="theme-color" content="#0a1421">
+<meta property="og:image" content="https://toller892.github.io/heat-royale-gameplay/poster.jpg">
+<style>
+*{box-sizing:border-box}body{background:#0a1421;color:#f8f8ed;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100% - 32px,1060px);margin:clamp(16px,5vh,56px) auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:italic 1000 clamp(25px,5vw,42px)/1.2 system-ui,sans-serif;letter-spacing:-1.6px;margin:0}em{color:#ffcb45}
+small{color:#65e6d7;font-weight:700;letter-spacing:.1em}
+video{display:block;width:100%;aspect-ratio:16/9;background:black;margin:16px 0;border-radius:9px}
+a{color:#ffce51;text-underline-offset:4px}footer{font-size:14px;color:#bdcadb}
+nav{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:6px 18px}
+button{min-height:44px;cursor:pointer;color:inherit;text-align:left;background:none;border:0;border-top:1px solid #2a3b51;font:inherit;font-size:15px;padding:8px 0}
+button:hover,button[aria-current]{color:#ffcf52;border-color:currentColor}
+time{font:13px ui-monospace,monospace;color:#65e6d7;margin-right:10px}
+@media(max-width:440px){nav{grid-template-columns:1fr 1fr;gap:3px 12px}small{font-size:11px}footer{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><em>HEAT</em> ROYALE</h1><small>PROTOTYPE 11</small></header>
+<video controls playsinline preload="none" poster="poster.jpg" src="Heat-Royale.mp4" aria-label="双子塔实战与七款武器检视"></video>
+<footer><span>02:09　·　720p　·　立体声</span><a href="https://github.com/toller892/heat-royale-gameplay/releases/download/p11/Heat-Royale-1080p60.mp4">下载原片　1080p 60 帧 ↓</a></footer>
+<nav aria-label="跳转到章节"></nav>
+</main>
+<script>
+const player=document.querySelector('video');
+const parts=[[0,'双子塔'],[7.8,'街口交火'],[18,'赤霄龙焰'],[38,'黑胶唱片'],[51,'击碎掩体'],[54,'霜月天弓'],[72,'榴莲弹'],[81,'潮汐星鲸'],[97,'孔雀明王'],[114,'雷鼓天罚']];
+const buttons=parts.map(([s,name])=>{
+  const b=document.createElement('button');
+  const time=document.createElement('time');
+  time.textContent=new Date(Math.round(s)*1000).toISOString().slice(14,19);
+  b.append(time,name);
+  b.onclick=()=>{player.currentTime=s; player.play().catch(()=>{});};
+  document.querySelector('nav').append(b);
+  return b;
+});
+player.ontimeupdate=()=>buttons.forEach((b,i)=>{
+  if(player.currentTime>=parts[i][0] && (!parts[i+1]||player.currentTime<parts[i+1][0])) b.setAttribute('aria-current','true');
+  else b.removeAttribute('aria-current');
+});
+</script>
+</body>
+</html>

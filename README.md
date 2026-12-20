@@ -1,2 +1,11 @@
-# heat-royale-gameplay
-HEAT ROYALE · 双子塔街区实战与七款武器检视 | Unity Prototype 11 gameplay
+# HEAT ROYALE · Prototype 11
+
+**[▶ 在线播放](https://toller892.github.io/heat-royale-gameplay/)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p11/Heat-Royale-1080p60.mp4)
+
+[![赤霄龙焰实机检视，点开播放](poster.jpg)](https://toller892.github.io/heat-royale-gameplay/)
+
+全长 2 分 09 秒。前 38 秒从双子塔飞入街区，拾取武器、交火、开空投，在实战中检视赤霄龙焰。随后进入试枪场，展示另外六款武器的手部动作和射击效果。
+
+画面和立体声来自 Unity 实机，使用脚本控制角色，剪辑自人机对局和试枪场。在线播放版为 720p，原片保留 1080p 60 帧。
+
+播放器源码采用 MIT 许可。视频、截图及游戏素材不在该许可范围内。
