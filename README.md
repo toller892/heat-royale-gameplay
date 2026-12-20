@@ -1,4 +1,14 @@
-# HEAT ROYALE · Prototype 14
+# HEAT ROYALE · Prototype 15
+
+**[▶ 马六甲光影对比](https://toller892.github.io/heat-royale-gameplay/light.html)**　·　[下载 1280 × 800 原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p15/Melaka-Light-Comparison.mp4)
+
+[![马六甲河岸日落，左侧 V14，右侧 V15](light-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/light.html)
+
+前 20 秒对比鸡场街、红屋广场和河畔的光影，左侧 V14，右侧 V15。00:20 起单独看 V15 的完整视野。
+
+两版使用相同的脚本和机位在 Unity 桌面版中录制。开头跟拍 SURI 拾枪，随后切换到自由镜头。河岸日落加快了昼夜变化，部分随机道具位置不同。全片 40 秒，静音。
+
+## HEAT ROYALE · Prototype 14
 
 **[▶ V13 与 V14 跑姿对比](https://toller892.github.io/heat-royale-gameplay/run.html)**　·　[下载 900p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p14/Heat-Royale-Run-Comparison-900p60.mp4)
 

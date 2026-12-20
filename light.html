@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEAT ROYALE · 马六甲光影对比 · V14 与 V15</title>
+<meta name="theme-color" content="#0a1421">
+<meta property="og:image" content="https://toller892.github.io/heat-royale-gameplay/light-cover.jpg">
+<style>
+*{box-sizing:border-box}body{background:#0a1421;color:#f8f8ed;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100% - 32px,1060px);margin:clamp(16px,5vh,56px) auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:italic 1000 clamp(25px,5vw,42px)/1.2 system-ui,sans-serif;letter-spacing:-1.6px;margin:0}em{color:#ffcb45}
+small{color:#65e6d7;font-weight:700;letter-spacing:.1em}
+video{display:block;width:100%;aspect-ratio:16/10;background:black;margin:16px 0;border-radius:9px}
+a{color:#ffce51;text-underline-offset:4px}footer{font-size:14px;color:#bdcadb}
+nav{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:6px 18px}
+button{min-height:44px;cursor:pointer;color:inherit;text-align:left;background:none;border:0;border-top:1px solid #2a3b51;font:inherit;font-size:15px;padding:8px 0}
+button:hover,button[aria-current]{color:#ffcf52;border-color:currentColor}
+time{font:13px ui-monospace,monospace;color:#65e6d7;margin-right:10px}
+@media(max-width:440px){nav{grid-template-columns:1fr 1fr;gap:3px 12px}small{font-size:11px}footer{font-size:13px}}
+</style>
+<style>
+.intro{font-size:clamp(16px,2.25vw,22px);font-weight:700;line-height:1.5;color:#faf8ee;letter-spacing:.03em;margin:12px 0 4px}
+.back{font-size:14px;color:#9bb2c9;display:inline-block;margin-top:24px}
+.caption{line-height:1.65;color:#b9ccdf;margin:0 0 12px;font-size:15px;min-height:1.65em}
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){nav{grid-template-columns:1fr 1fr}.caption{min-height:3.3em}button{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><em>HEAT</em> ROYALE</h1><small>PROTOTYPE 15</small></header>
+<video controls playsinline preload="none" poster="light-cover.jpg" src="light.mp4" aria-label="马六甲光影对比 · V14 与 V15"></video>
+<footer><span>00:40　·　720p 30 帧　·　静音</span><a href="https://github.com/toller892/heat-royale-gameplay/releases/download/p15/Melaka-Light-Comparison.mp4">下载原片　800p 30 帧 ↓</a></footer>
+<h2 class="intro"></h2><p class="caption"></p>
+<nav aria-label="跳转到章节"></nav>
+<footer><a class="back" href="run.html">跑姿对比</a><a class="back" href="melaka.html">马六甲实机录屏</a><a class="back" href="skills.html">五款神话武器技能</a><a class="back" href="./">双子塔实战与武器检视</a></footer>
+</main>
+<script>
+const player=document.querySelector('video');
+const parts=[[0, "鸡场街", "左侧 V14，右侧 V15", "同一路线穿过骑楼和牌坊。留意地面砖缝、檐下阴影和角色跑进阳光时的变化。"], [3.3, "红屋广场", "钟楼与石板路", "日光从侧面照亮钟面、木百叶和墙脚，近处能看到石板的起伏。"], [6.3, "马六甲河", "码头与倒影", "水面映出岸边建筑和树冠，船尾的波纹把倒影打散。"], [9.4, "河岸日落", "加速昼夜变化", "太阳落向远山，天空转暗，街灯逐渐照亮河岸。"], [13.8, "灯笼夜市", "鸡场街", "从灯笼下看向桥头，暖光落在店门和陶砖上。"], [16.8, "雨夜", "红屋广场", "路灯映在积水上，远处的钟楼逐渐隐入雨幕。"], [20, "新版全画幅", "V15", "重看完整的马六甲路线，画面保留原始的横向视野。"], [29.4, "新版日落与雨夜", "V15", "从河岸看晚霞和街灯，最后回到暴雨中的广场。"]];
+const buttons=parts.map(([s,name])=>{
+  const b=document.createElement('button');
+  b.dataset.time=s;
+  const time=document.createElement('time');
+  time.textContent=new Date(Math.floor(s)*1000).toISOString().slice(14,19);
+  b.append(time,name);
+  b.onclick=()=>{
+    if(player.readyState>0)player.currentTime=s;
+    else player.addEventListener('loadedmetadata',()=>{player.currentTime=s;},{once:true});
+    player.play().catch(()=>{});
+  };
+  document.querySelector('nav').append(b);
+  return b;
+});
+player.ontimeupdate=()=>buttons.forEach((b,i)=>{
+  if(player.currentTime>=parts[i][0] && (!parts[i+1]||player.currentTime<parts[i+1][0])) {
+    if (!b.hasAttribute('aria-current')){
+      document.querySelector('.intro').textContent=parts[i][2]+' · '+parts[i][1];
+      document.querySelector('.caption').textContent=parts[i][3];
+      b.setAttribute('aria-current','true');
+    }
+  }
+  else b.removeAttribute('aria-current');
+});
+player.ontimeupdate();
+</script>
+</body>
+</html>
