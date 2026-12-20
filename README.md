@@ -1,4 +1,14 @@
-# HEAT ROYALE · Prototype 13
+# HEAT ROYALE · Prototype 14
+
+**[▶ V13 与 V14 跑姿对比](https://toller892.github.io/heat-royale-gameplay/run.html)**　·　[下载 900p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p14/Heat-Royale-Run-Comparison-900p60.mp4)
+
+[![SURI 在马六甲持枪跑步，左侧 V13，右侧 V14](run-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/run.html)
+
+00:17　·　左侧 V13，右侧 V14。00:05 切换到侧面，看抬膝、持枪和急停。00:11 开始半速回放。
+
+两版均在 Unity 桌面版中用相同脚本录制，角色为 SURI，武器为 HR-005。视频静音。
+
+## HEAT ROYALE · Prototype 13
 
 **[▶ 马六甲实机录屏](https://toller892.github.io/heat-royale-gameplay/melaka.html)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p13/Heat-Royale-Melaka-1080p60.mp4)
 
