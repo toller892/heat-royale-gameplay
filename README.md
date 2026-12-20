@@ -1,4 +1,14 @@
-# HEAT ROYALE · Prototype 15
+# HEAT ROYALE · Prototype 16
+
+**[▶ 兰卡威 · 天空之桥](https://toller892.github.io/heat-royale-gameplay/langkawi.html)**　·　[下载 1280 × 800 原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p16/Langkawi-Sky-Bridge.mp4)
+
+[![兰卡威的天空之桥、雨林和红色缆车](langkawi-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/langkawi.html)
+
+跟随 SURI 从西站捡枪上桥，到桥心争夺神话空投。00:19 起看两辆缆车在山间交会，00:23 切换到车内第一人称开镜射击，最后沿溪流抵达瀑布。
+
+Unity 桌面版分段实录，角色与镜头由脚本控制。车内射击片段单独录制。全片 30.6 秒，30 帧，静音。
+
+## HEAT ROYALE · Prototype 15
 
 **[▶ 马六甲光影对比](https://toller892.github.io/heat-royale-gameplay/light.html)**　·　[下载 1280 × 800 原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p15/Melaka-Light-Comparison.mp4)
 
