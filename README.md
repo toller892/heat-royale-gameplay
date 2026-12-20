@@ -1,4 +1,14 @@
-# HEAT ROYALE · Prototype 12
+# HEAT ROYALE · Prototype 13
+
+**[▶ 马六甲实机录屏](https://toller892.github.io/heat-royale-gameplay/melaka.html)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p13/Heat-Royale-Melaka-1080p60.mp4)
+
+[![马六甲红屋广场上空的赤霄龙焰检视](melaka-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/melaka.html)
+
+00:51　·　从鸡场街捡枪出发，登上游船开神话箱。00:20 开始完整检视「赤霄龙焰」，00:39 在红屋广场施放「赤龙破阵」。
+
+使用脚本控制角色，在 Unity 桌面版中分段录制。首箱武器和交战站位经过预设，河岸镜头加快了昼夜变化。
+
+## HEAT ROYALE · Prototype 12
 
 **[▶ 五款神话武器技能演示](https://toller892.github.io/heat-royale-gameplay/skills.html)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p12/Heat-Royale-Skills-1080p60.mp4)
 
