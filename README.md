@@ -1,4 +1,12 @@
-# HEAT ROYALE · Prototype 11
+# HEAT ROYALE · Prototype 12
+
+**[▶ 五款神话武器技能演示](https://toller892.github.io/heat-royale-gameplay/skills.html)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p12/Heat-Royale-Skills-1080p60.mp4)
+
+[![神话武器主动技能](skills-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/skills.html)
+
+00:42　·　按 C 释放技能。使用脚本控制角色，在 Unity 试枪场分段实录，保留游戏界面和立体声。木箱破坏镜头使用游戏内的 0.2 倍慢放。
+
+## HEAT ROYALE · Prototype 11
 
 **[▶ 在线播放](https://toller892.github.io/heat-royale-gameplay/)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p11/Heat-Royale-1080p60.mp4)
 
