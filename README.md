@@ -1,12 +1,12 @@
-# HEAT ROYALE · V23.4.2 局域网试玩版
+# HEAT ROYALE · V23.6.0 局域网试玩版
 
-**[下载 Mac 版（DMG）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.4.2/Heat-Royale-23.4.2-Mac-Internal.dmg)　·　[下载 Windows x64 版（EXE）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.4.2/Heat-Royale-23.4.2-Windows-x64-Setup.exe)**　·　[安装说明和文件校验值](https://github.com/toller892/heat-royale-gameplay/releases/tag/v23.4.2)
+**[下载 Mac 版（DMG）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.0/Heat-Royale-23.6.0-Mac-Internal.dmg)　·　[下载 Windows x64 版（EXE）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.0/Heat-Royale-23.6.0-Windows-x64-Setup.exe)**　·　[安装说明和文件校验值](https://github.com/toller892/heat-royale-gameplay/releases/tag/v23.6.0)
 
-本版改善了房主帧率较低时全员一起变慢的问题。短暂失去同步后，游戏会自动请求最新进度。Windows 安装时可选择盘符和文件夹。
+开场故事《十一秒的雨》采用中文配音，播放时可按 **空格键** 跳过。SUMMER、KEN、BRAN 换上了新模型，四张地图更新了光影、材质和磨损细节。
 
-联机前，请房主和队友都打开 **Heat Royale 23.4.2**，连接同一局域网，在大厅按 **J** 创建或加入房间。支持 2–4 人，AI 补齐 16 人。
+联机前，请房主和队友都打开 **Heat Royale 23.6.0**，连接同一局域网，在大厅按 **J** 创建或加入房间。支持 2–4 人，AI 补齐 16 人。
 
-这是内部试玩版。Mac 版未经 Apple 公证，Windows 安装包未签名。安装前请核实来源并遵守设备管理规定。
+Windows 安装时可自选目录。这是内部试玩版，Mac 版未经 Apple 公证，首次打开可能被 Gatekeeper 拦截。Windows 安装包未签名。安装前请核实来源并遵守设备管理规定。
 
 ## HEAT ROYALE · Prototype 16
 
