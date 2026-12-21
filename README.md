@@ -1,10 +1,10 @@
-# HEAT ROYALE · V23.4.1 局域网试玩版
+# HEAT ROYALE · V23.4.2 局域网试玩版
 
-**[下载 Mac 版（DMG）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.4.1/Heat-Royale-23.4.1-Mac-Internal.dmg)　·　[下载 Windows x64 版（EXE）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.4.1/Heat-Royale-23.4.1-Windows-x64-Setup.exe)**　·　[安装说明和文件校验值](https://github.com/toller892/heat-royale-gameplay/releases/tag/v23.4.1)
+**[下载 Mac 版（DMG）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.4.2/Heat-Royale-23.4.2-Mac-Internal.dmg)　·　[下载 Windows x64 版（EXE）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.4.2/Heat-Royale-23.4.2-Windows-x64-Setup.exe)**　·　[安装说明和文件校验值](https://github.com/toller892/heat-royale-gameplay/releases/tag/v23.4.2)
 
-本版修复了房主用 Esc 关闭菜单时可能导致全员画面停住的问题。Windows 安装时可选择盘符和文件夹。
+本版改善了房主帧率较低时全员一起变慢的问题。短暂失去同步后，游戏会自动请求最新进度。Windows 安装时可选择盘符和文件夹。
 
-联机前，请房主和队友都打开 **Heat Royale 23.4.1**，连接同一局域网，在大厅按 **J** 创建或加入房间。支持 2–4 人，AI 补齐 16 人。
+联机前，请房主和队友都打开 **Heat Royale 23.4.2**，连接同一局域网，在大厅按 **J** 创建或加入房间。支持 2–4 人，AI 补齐 16 人。
 
 这是内部试玩版。Mac 版未经 Apple 公证，Windows 安装包未签名。安装前请核实来源并遵守设备管理规定。
 
