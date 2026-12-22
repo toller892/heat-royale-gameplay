@@ -22,6 +22,10 @@
 | **03 · 场景细腻度与地标材质** | **04 · 光影剧场与暴雨倒影** |
 | [![场景细腻度 · 砖石木纹与热带地标](promo-23.6.1/posters/poster-craft.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/posters/poster-craft.jpg) | [![光影剧场 · 从双日烈焰到暴雨倒影](promo-23.6.1/posters/poster-lighting.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/posters/poster-lighting.jpg) |
 
+**05 · 局域网开黑与跨端联机（Mac ↔ Windows · 2–4 人 + AI 补齐 16 人）**
+
+[![局域网开黑 · 跨端实时联机](promo-23.6.1/posters/poster-multiplayer.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/posters/poster-multiplayer.jpg)
+
 ---
 
 ## 核心玩法与设计亮点
