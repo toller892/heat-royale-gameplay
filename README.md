@@ -12,9 +12,9 @@ Windows 安装时可自选目录。这是内部试玩版，Mac 版未经 Apple �
 
 ## 🎬 电影版宣发官网 & 宣发片（V23.6.1）
 
-**[🔥 打开电影级宣发官网](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/)**　·　[下载电影版宣发片 · 转发版 53 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-Share.mp4)　·　[下载电影版原片 175 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-1080p.mp4)　·　[完整开场《十一秒的雨》118 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Full-Opening.mp4)
+**[🔥 打开电影级宣发官网](https://toller892.github.io/heat-royale-gameplay/)**（直达 [promo-23.6.1/](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/)）　·　[下载电影版宣发片 · 转发版 53 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-Share.mp4)　·　[下载电影版原片 175 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-1080p.mp4)　·　[完整开场《十一秒的雨》118 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Full-Opening.mp4)
 
-[![HEAT ROYALE｜为一场雨而战 电影版封面](promo-23.6.1/hero-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/)
+[![HEAT ROYALE｜为一场雨而战 电影版封面](promo-23.6.1/hero-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/)
 
 58.8 秒 1080p 电影级实机宣发片，含双神话全屏爆发（00:28 恒星降临 / 00:33 阿波罗神降与火球追拍）及 00:45 起马六甲鸡场街雨夜灯笼倒影、吉隆坡 KOPI 88 镜面水洼实景。
 
@@ -68,9 +68,9 @@ Unity 桌面版分段实录，角色与镜头由脚本控制。车内射击片�
 
 ## HEAT ROYALE · Prototype 11
 
-**[▶ 在线播放](https://toller892.github.io/heat-royale-gameplay/)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p11/Heat-Royale-1080p60.mp4)
+**[▶ 在线播放](https://toller892.github.io/heat-royale-gameplay/p11.html)**　·　[下载 1080p 60 帧原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p11/Heat-Royale-1080p60.mp4)
 
-[![赤霄龙焰实机检视，点开播放](poster.jpg)](https://toller892.github.io/heat-royale-gameplay/)
+[![赤霄龙焰实机检视，点开播放](poster.jpg)](https://toller892.github.io/heat-royale-gameplay/p11.html)
 
 全长 2 分 09 秒。前 38 秒从双子塔飞入街区，拾取武器、交火、开空投，在实战中检视赤霄龙焰。随后进入试枪场，展示另外六款武器的手部动作和射击效果。
 
