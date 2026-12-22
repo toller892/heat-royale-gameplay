@@ -10,6 +10,14 @@
 
 Windows 安装时可自选目录。这是内部试玩版，Mac 版未经 Apple 公证，首次打开可能被 Gatekeeper 拦截。Windows 安装包未签名。安装前请核实来源并遵守设备管理规定。
 
+## 🎬 电影版宣发官网 & 宣发片（V23.6.1）
+
+**[🔥 打开电影级宣发官网](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/)**　·　[下载电影版宣发片 · 转发版 53 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-Share.mp4)　·　[下载电影版原片 175 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-1080p.mp4)　·　[完整开场《十一秒的雨》118 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Full-Opening.mp4)
+
+[![HEAT ROYALE｜为一场雨而战 电影版封面](promo-23.6.1/hero-cover.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/)
+
+58.8 秒 1080p 电影级实机宣发片，含双神话全屏爆发（00:28 恒星降临 / 00:33 阿波罗神降与火球追拍）及 00:45 起马六甲鸡场街雨夜灯笼倒影、吉隆坡 KOPI 88 镜面水洼实景。
+
 ## HEAT ROYALE · Prototype 16
 
 **[▶ 兰卡威 · 天空之桥](https://toller892.github.io/heat-royale-gameplay/langkawi.html)**　·　[下载 1280 × 800 原片](https://github.com/toller892/heat-royale-gameplay/releases/download/p16/Langkawi-Sky-Bridge.mp4)

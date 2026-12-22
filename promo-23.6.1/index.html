@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEAT ROYALE｜为一场雨而战 — V23.6.1 电影级宣发官网</title>
+  <meta name="description" content="谁能战到最后，雨就下在谁的家乡。HEAT ROYALE V23.6.1 3D 热带高温生存竞技，观看 58 秒电影版宣发片，体验 36.5°C 到 100°C 的热血热战与真实暴雨倒影世界。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05080e;
+      --bg-2: #0a101b;
+      --bg-3: #101827;
+      --ink: #f4efe6;
+      --ink-dim: rgba(244, 239, 230, 0.72);
+      --ink-mute: rgba(244, 239, 230, 0.46);
+      --fire: #ff4d1a;
+      --solar: #ffb020;
+      --redline: #ff2233;
+      --rain: #2ce0eb;
+      --rain-deep: #0b5d73;
+      --line: rgba(244, 239, 230, 0.12);
+      --line-hot: rgba(255, 110, 48, 0.36);
+      --line-rain: rgba(44, 224, 235, 0.36);
+      --font-display: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+      --font-sans: 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+      --max: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    img, video { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Atmospheric dual-phase canvas (Rain <-> Embers) & Redline heat vignette */
+    #atmoCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.72;
+    }
+    #redlineVignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease);
+      background:
+        radial-gradient(ellipse at center, transparent 54%, rgba(255, 38, 22, 0.24) 88%, rgba(255, 24, 16, 0.44) 100%);
+    }
+    #redlineVignette.active { opacity: 1; }
+
+    /* Subtle film grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* ================= REAL WEBGL MOLTEN TYPOGRAPHY & HEAT ELEMENTS ================= */
+
+    /* Scorching horizontal heat-seam divider between hot acts */
+    .heat-seam, .cool-seam {
+      position: relative;
+      height: 2px;
+      margin: 0;
+      border: 0;
+      overflow: visible;
+      z-index: 12;
+    }
+    .heat-seam {
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 77, 26, 0.15) 18%, rgba(255, 176, 32, 0.95) 50%, rgba(255, 77, 26, 0.15) 82%, transparent 100%);
+      box-shadow: 0 0 24px rgba(255, 77, 26, 0.65), 0 0 60px rgba(255, 130, 30, 0.35);
+    }
+    .heat-seam::after {
+      content: '▲ THERMAL WARNING · DOUBLE-SUN INDEX CRITICAL · 100°C LIMIT ▲';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 4px 16px;
+      background: #0c0707;
+      border: 1px solid rgba(255, 110, 40, 0.55);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--solar);
+      white-space: nowrap;
+      box-shadow: 0 0 22px rgba(255, 77, 26, 0.35);
+    }
+    .cool-seam {
+      background: linear-gradient(90deg, transparent 0%, rgba(44, 224, 235, 0.15) 18%, rgba(110, 244, 255, 0.9) 50%, rgba(44, 224, 235, 0.15) 82%, transparent 100%);
+      box-shadow: 0 0 22px rgba(44, 224, 235, 0.5);
+    }
+    .cool-seam::after {
+      content: '▼ KL MONSOON FRONT · COOLING ACTIVE · 36.5°C ▼';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 4px 16px;
+      background: #060e18;
+      border: 1px solid rgba(44, 224, 235, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--rain);
+      white-space: nowrap;
+      box-shadow: 0 0 22px rgba(44, 224, 235, 0.3);
+    }
+
+    /* Blistering rising heat-haze glow along bottom of hot sections */
+    .heat-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 220px;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 68% 98% at 50% 100%, rgba(255, 77, 26, 0.24), rgba(255, 140, 20, 0.09) 46%, transparent 74%);
+      animation: heatPulse 4.6s ease-in-out infinite alternate;
+    }
+    @keyframes heatPulse {
+      0% { opacity: 0.68; transform: scaleY(0.95); }
+      100% { opacity: 1; transform: scaleY(1.08); }
+    }
+
+    /* Double-sun solar corona behind hero & mythic stages */
+    .solar-corona {
+      position: absolute;
+      width: min(780px, 95vw);
+      height: min(780px, 95vw);
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle, rgba(255, 214, 98, 0.24) 0%, rgba(255, 92, 26, 0.18) 28%, rgba(255, 42, 16, 0.06) 54%, transparent 72%);
+      filter: blur(18px);
+      animation: coronaBreath 7s ease-in-out infinite alternate;
+    }
+    @keyframes coronaBreath {
+      0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.72; }
+      100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+    }
+
+    /* Hero Title: WebGL Molten HEAT + Brushed Ice-Silver ROYALE */
+    .hero-title-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.16em;
+      margin: 0 0 28px;
+      font-family: var(--font-display);
+      font-size: clamp(4.4rem, 12.2vw, 9.8rem);
+      line-height: 0.92;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+    .title-royale-cool {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(180deg, #ffffff 0%, #e4f8fc 48%, #5be9f6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 22px rgba(44, 224, 235, 0.3));
+    }
+
+    /* WebGL Molten Typography Host — fallback text sits in flow, WebGL canvas renders real 3D molten glyph */
+    .molten-host {
+      position: relative;
+      display: inline-block;
+      vertical-align: baseline;
+      background: linear-gradient(180deg, #fff5be 0%, #ffc442 32%, #ff5c18 72%, #c91814 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 24px rgba(255, 74, 18, 0.45));
+    }
+    .molten-host.gl-ready {
+      background: none;
+      -webkit-background-clip: initial;
+      background-clip: initial;
+      color: transparent !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    .molten-canvas {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Clean optical incandescent accent for inline Chinese words (no fake hanging sticks) */
+    .hot-word {
+      display: inline-block;
+      background: linear-gradient(180deg, #fff7cc 0%, #ffc13d 38%, #ff571a 78%, #d41c14 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 88, 22, 0.65));
+    }
+
+    /* Molten temperature HUD wrapper */
+    .mech-hud-num-wrap {
+      position: relative;
+      display: inline-block;
+      min-width: 190px;
+      text-align: right;
+    }
+
+    /* Glowing molten edge on scorching stages */
+    .hot-card-glow { position: relative; }
+    .hot-card-glow::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(255, 196, 66, 0.6), rgba(255, 68, 22, 0.45), transparent 55%, rgba(255, 110, 32, 0.5));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Top cinema navigation */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px clamp(18px, 4vw, 48px);
+      background: linear-gradient(to bottom, rgba(5, 8, 14, 0.88), rgba(5, 8, 14, 0.35) 75%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(244, 239, 230, 0.06);
+      transition: background 0.3s ease;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      background: linear-gradient(95deg, #ffb43a 0%, #ff5822 46%, #f4efe6 55%, #4de8f2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 224, 235, 0.35);
+      color: var(--rain);
+      background: rgba(44, 224, 235, 0.08);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-dim);
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--fire), var(--rain));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #090c12;
+      background: linear-gradient(100deg, var(--solar), var(--fire));
+      border-radius: 3px;
+      box-shadow: 0 0 24px rgba(255, 77, 26, 0.34);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(255, 77, 26, 0.55);
+    }
+
+    /* Right-side Suit Thermal Telemetry Rail */
+    .thermal-rail {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .rail-readout {
+      text-align: right;
+      padding: 7px 9px;
+      background: rgba(6, 10, 18, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      backdrop-filter: blur(10px);
+    }
+    .rail-temp {
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--rain);
+      transition: color 0.3s ease;
+    }
+    .rail-phase {
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .rail-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+      background: rgba(6, 10, 18, 0.68);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .rail-track {
+      position: relative;
+      width: 4px;
+      height: 156px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .rail-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 10%;
+      border-radius: 999px;
+      background: linear-gradient(to top, var(--rain), var(--solar) 62%, var(--redline));
+      transition: height 0.25s var(--ease);
+    }
+    .rail-dots {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 156px;
+    }
+    .rail-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 239, 230, 0.45);
+      background: transparent;
+      padding: 0;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .rail-dot.active {
+      background: var(--solar);
+      border-color: var(--solar);
+      transform: scale(1.35);
+      box-shadow: 0 0 10px rgba(255, 176, 32, 0.8);
+    }
+    .rail-dot.cool.active {
+      background: var(--rain);
+      border-color: var(--rain);
+      box-shadow: 0 0 10px rgba(44, 224, 235, 0.8);
+    }
+
+    /* Shared Layout Helpers */
+    main { position: relative; z-index: 10; }
+    .container {
+      width: min(1160px, calc(100% - clamp(32px, 14vw, 220px)));
+      margin-inline: auto;
+    }
+    section {
+      position: relative;
+      padding: clamp(72px, 9vw, 128px) 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rain);
+      margin-bottom: 16px;
+    }
+    .eyebrow.hot { color: var(--solar); }
+    .eyebrow::before {
+      content: '';
+      width: 26px;
+      height: 2px;
+      background: currentColor;
+    }
+    .section-title {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.4vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: 0.04em;
+    }
+    .section-lead {
+      margin: 0;
+      max-width: 680px;
+      font-size: clamp(1rem, 1.35vw, 1.14rem);
+      color: var(--ink-dim);
+      line-height: 1.85;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= ACT 0: HERO ================= */
+    .hero {
+      min-height: 100vh;
+      padding: 110px 0 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #04070d;
+    }
+    .hero-fallback, .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-fallback {
+      filter: brightness(0.68) contrast(1.06);
+      transform: scale(1.03);
+    }
+    .hero-video {
+      opacity: 0.52;
+      filter: contrast(1.08) saturate(1.12);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 42%, rgba(255, 77, 26, 0.24), transparent 46%),
+        radial-gradient(circle at 82% 38%, rgba(44, 224, 235, 0.2), transparent 46%),
+        linear-gradient(to top, var(--bg) 0%, rgba(5, 8, 14, 0.82) 28%, rgba(5, 8, 14, 0.34) 64%, rgba(5, 8, 14, 0.72) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .mission-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 14px;
+      border-left: 3px solid var(--fire);
+      background: rgba(8, 13, 22, 0.72);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-dim);
+      margin-bottom: 22px;
+    }
+    .mission-kicker strong { color: var(--solar); }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 12vw, 9.6rem);
+      line-height: 0.88;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(96deg, #ffcf67 0%, #ff6326 38%, #f8f4ec 54%, #6cf2fb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.75));
+    }
+    .hero-oath {
+      margin: 18px 0 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.4vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.8);
+    }
+    .hero-oath span {
+      color: var(--solar);
+      position: relative;
+    }
+    .hero-oath .melt-word {
+      font-size: 1.14em;
+      padding: 0 3px 6px;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0 0 34px;
+      max-width: 650px;
+      font-size: clamp(0.96rem, 1.3vw, 1.1rem);
+      color: var(--ink-dim);
+      line-height: 1.85;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 30px;
+      border: none;
+      border-radius: 3px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #080b10;
+      background: linear-gradient(100deg, #ffca4d 0%, #ff541f 100%);
+      box-shadow: 0 10px 36px rgba(255, 77, 26, 0.42);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 44px rgba(255, 77, 26, 0.62);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 3px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      background: rgba(10, 16, 28, 0.68);
+      border: 1px solid rgba(44, 224, 235, 0.46);
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+    }
+    .btn-ghost:hover {
+      background: rgba(44, 224, 235, 0.14);
+      border-color: var(--rain);
+      transform: translateY(-2px);
+    }
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .tele-cell {
+      padding: 18px 20px;
+      background: rgba(6, 10, 17, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .tele-val.hot { color: var(--solar); }
+    .tele-val.cool { color: var(--rain); }
+    .tele-lbl {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--ink-mute);
+      letter-spacing: 0.06em;
+    }
+
+    /* ================= ACT I: CINEMA TRAILER THEATER ================= */
+    .theater-section {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 77, 26, 0.11), transparent 55%),
+        linear-gradient(to bottom, var(--bg), #070c15 50%, var(--bg));
+    }
+    .theater-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .theater-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+    .meta-pill {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+    }
+    .theater-frame {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 176, 32, 0.25);
+      background: #000;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.85),
+        0 0 60px rgba(255, 77, 26, 0.14);
+    }
+    .theater-player-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .theater-player-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    .play-veil {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: radial-gradient(circle, rgba(5, 8, 14, 0.25), rgba(5, 8, 14, 0.74));
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .play-veil.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .play-orb {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 176, 32, 0.9);
+      background: rgba(255, 77, 26, 0.25);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-size: 2rem;
+      padding-left: 6px;
+      box-shadow: 0 0 40px rgba(255, 77, 26, 0.55);
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+    .play-veil:hover .play-orb {
+      transform: scale(1.08);
+      background: rgba(255, 77, 26, 0.55);
+    }
+    .play-hint {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--ink);
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px #000;
+    }
+    .chapter-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+    }
+    .chapter-btn {
+      text-align: left;
+      padding: 14px 14px;
+      background: #090e18;
+      border: none;
+      color: var(--ink-dim);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-btn:hover, .chapter-btn.active {
+      background: #121c2e;
+      color: var(--ink);
+    }
+    .chapter-btn.active {
+      box-shadow: inset 0 2px 0 var(--solar);
+    }
+    .chapter-btn.rain-cue.active {
+      box-shadow: inset 0 2px 0 var(--rain);
+    }
+    .chapter-time {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--solar);
+      margin-bottom: 4px;
+    }
+    .chapter-btn.rain-cue .chapter-time { color: var(--rain); }
+    .chapter-name {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .chapter-desc {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+      line-height: 1.4;
+    }
+
+    /* ================= ACT II: ELEVEN SECONDS OF RAIN STORY ================= */
+    .story-section {
+      background: linear-gradient(to bottom, var(--bg), #06101c 45%, var(--bg));
+    }
+    .story-stack {
+      margin-top: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 6vw, 76px);
+    }
+    .story-beat {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .story-beat.flip {
+      grid-template-columns: 0.85fr 1.35fr;
+    }
+    .story-beat.flip .story-visual { order: 2; }
+    .story-beat.flip .story-copy { order: 1; }
+    .story-visual {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 21 / 10.5;
+      background: #04070d;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .story-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease);
+    }
+    .story-beat:hover .story-visual img { transform: scale(1.04); }
+    .story-stamp {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      padding: 5px 10px;
+      background: rgba(5, 8, 14, 0.78);
+      border-left: 2px solid var(--rain);
+      color: var(--ink);
+    }
+    .story-stamp.hot { border-left-color: var(--fire); }
+    .story-index {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      line-height: 1;
+      color: rgba(44, 224, 235, 0.28);
+      margin-bottom: 10px;
+    }
+    .story-index.hot { color: rgba(255, 110, 48, 0.34); }
+    .story-quote {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.5vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.38;
+      letter-spacing: 0.04em;
+    }
+    .story-en {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+      margin-bottom: 16px;
+    }
+    .story-body {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-dim);
+      line-height: 1.85;
+    }
+
+    /* ================= ACT III: TEMPERATURE MECHANICS SIMULATOR ================= */
+    .mech-section {
+      background:
+        radial-gradient(circle at 75% 45%, rgba(255, 62, 22, 0.14), transparent 52%),
+        linear-gradient(to bottom, var(--bg), #0e090c 50%, var(--bg));
+    }
+    .mech-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .mech-stage {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-hot);
+      min-height: 430px;
+      background: #07090e;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.75);
+    }
+    .mech-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.45s var(--ease), filter 0.35s ease;
+    }
+    .mech-img.locked-img { opacity: 0; }
+    .mech-stage.is-locked .mech-img.locked-img { opacity: 1; }
+    .mech-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 9, 14, 0.15) 0%, rgba(6, 9, 14, 0.86) 100%);
+    }
+    .mech-hud {
+      position: absolute;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      text-align: right;
+      width: min(320px, 84%);
+    }
+    .mech-hud-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .mech-hud-num {
+      font-family: var(--font-display);
+      font-size: clamp(4.6rem, 8.5vw, 7rem);
+      line-height: 0.9;
+      font-style: italic;
+      color: var(--solar);
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      transition: color 0.25s ease;
+    }
+    .mech-ticks {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 4px;
+      height: 26px;
+      margin: 14px 0 12px;
+    }
+    .mech-tick {
+      width: 4px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: background 0.2s ease, height 0.2s ease;
+    }
+    .mech-tick.major { height: 22px; }
+    .mech-tick.lit { background: var(--ink); }
+    .mech-tick.lit.hot { background: var(--fire); }
+    .mech-hud-status {
+      display: inline-block;
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      border-radius: 2px;
+      background: rgba(44, 224, 235, 0.16);
+      border: 1px solid rgba(44, 224, 235, 0.45);
+      color: var(--rain);
+    }
+
+    .mech-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(10, 16, 27, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .sim-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .sim-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+    }
+    .temp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+      background: linear-gradient(90deg, var(--rain) 0%, #f5d04c 48%, var(--fire) 76%, var(--redline) 100%);
+      margin: 12px 0 18px;
+    }
+    .temp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 16px rgba(255, 176, 32, 0.9);
+      cursor: ew-resize;
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .preset-btn {
+      padding: 10px 12px;
+      text-align: left;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
+    }
+    .preset-btn strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      border-color: var(--solar);
+      background: rgba(255, 176, 32, 0.1);
+      color: var(--ink);
+    }
+    .preset-btn.cool.active, .preset-btn.cool:hover {
+      border-color: var(--rain);
+      background: rgba(44, 224, 235, 0.12);
+    }
+    .sim-readout-box {
+      padding: 16px 18px;
+      border-left: 3px solid var(--rain);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 18px;
+      transition: border-color 0.25s ease;
+    }
+    .sim-readout-box h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .sim-readout-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-dim);
+      line-height: 1.7;
+    }
+    .cooling-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+    }
+    .cool-pill {
+      padding: 10px 10px;
+      border-radius: 3px;
+      background: rgba(44, 224, 235, 0.06);
+      border: 1px solid rgba(44, 224, 235, 0.18);
+    }
+    .cool-pill strong {
+      display: block;
+      color: var(--rain);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+
+    /* ================= ACT IV: ROSTER & MYTHIC ULTIMATES ================= */
+    .combat-section {
+      background:
+        radial-gradient(ellipse at 50% 60%, rgba(255, 92, 24, 0.15), transparent 58%),
+        var(--bg);
+    }
+    .roster-shell {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .roster-stage {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 8.8;
+      background: #060910;
+    }
+    .roster-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.55s var(--ease), transform 0.8s var(--ease);
+    }
+    .roster-slide.active { opacity: 1; transform: scale(1); }
+    .roster-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 8, 14, 0.82) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .roster-badge {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      z-index: 2;
+    }
+    .roster-codename {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      line-height: 0.9;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .roster-role {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--solar);
+    }
+    .roster-controls {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .fighter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .fighter-tab {
+      padding: 12px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: rgba(12, 18, 30, 0.8);
+      color: var(--ink-dim);
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+    .fighter-tab.active, .fighter-tab:hover {
+      border-color: var(--solar);
+      color: var(--solar);
+      background: rgba(255, 176, 32, 0.1);
+    }
+    .fighter-card {
+      flex: 1;
+      padding: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(10, 16, 27, 0.88);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fighter-quote {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fighter-desc {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-dim);
+      line-height: 1.75;
+    }
+    .fighter-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .spec-chip {
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 176, 32, 0.3);
+      background: rgba(255, 176, 32, 0.08);
+      color: var(--solar);
+    }
+
+    /* Mythic Showcase */
+    .mythic-block { margin-top: 76px; }
+    .mythic-stage {
+      position: relative;
+      margin-top: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-hot);
+      aspect-ratio: 16 / 8.6;
+      min-height: 380px;
+      background: #060609;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 77, 26, 0.16);
+    }
+    .mythic-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.6s var(--ease), transform 0.9s var(--ease);
+    }
+    .mythic-slide.active { opacity: 1; transform: scale(1); }
+    .mythic-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(22px, 4vw, 44px);
+      background: linear-gradient(to top, rgba(5, 8, 14, 0.94) 0%, rgba(5, 8, 14, 0.36) 48%, rgba(5, 8, 14, 0.12) 100%);
+    }
+    .mythic-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .mythic-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      color: var(--solar);
+      margin-bottom: 6px;
+    }
+    .mythic-name {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+    }
+    .mythic-desc {
+      margin: 0;
+      max-width: 560px;
+      font-size: 0.95rem;
+      color: var(--ink-dim);
+    }
+    .mythic-jump {
+      padding: 12px 20px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 176, 32, 0.65);
+      background: rgba(255, 77, 26, 0.22);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .mythic-jump:hover {
+      background: rgba(255, 77, 26, 0.45);
+      transform: translateY(-2px);
+    }
+    .mythic-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-top: none;
+    }
+    .mythic-tab {
+      padding: 16px 20px;
+      text-align: left;
+      border: none;
+      background: #0a0f19;
+      color: var(--ink-dim);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .mythic-tab strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .mythic-tab span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+    }
+    .mythic-tab.active, .mythic-tab:hover {
+      background: #141c2d;
+      color: var(--ink);
+    }
+    .mythic-tab.active {
+      box-shadow: inset 0 3px 0 var(--fire);
+    }
+
+    /* ================= ACT V: REAL MAPS & RAIN REFLECTION SLIDER ================= */
+    .world-section {
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(44, 224, 235, 0.13), transparent 56%),
+        linear-gradient(to bottom, var(--bg), #06121f 55%, var(--bg));
+    }
+    .compare-shell {
+      margin-top: 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-rain);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(44, 224, 235, 0.12);
+    }
+    .compare-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      overflow: hidden;
+      background: #040911;
+    }
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+      pointer-events: none;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--solar), var(--ink), var(--rain));
+      box-shadow: 0 0 18px rgba(44, 224, 235, 0.85);
+      pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: rgba(6, 12, 22, 0.86);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.85);
+    }
+    .compare-tag {
+      position: absolute;
+      top: 18px;
+      padding: 7px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .compare-tag.sun { left: 18px; border-left: 3px solid var(--solar); color: var(--solar); }
+    .compare-tag.rain { right: 18px; border-right: 3px solid var(--rain); color: var(--rain); }
+    .compare-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      background: #08111e;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--ink-dim);
+    }
+    .compare-caption strong { color: var(--ink); }
+
+    /* Melaka Night Rain Feature + Langkawi / Semporna Grid */
+    .melaka-feature {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .map-card-lg {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(44, 224, 235, 0.25);
+      min-height: 360px;
+      background: #060b13;
+    }
+    .map-card-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease);
+    }
+    .map-card-lg:hover img { transform: scale(1.03); }
+    .map-card-info {
+      padding: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(9, 16, 28, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .map-card-info h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+    .map-card-info p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-dim);
+      line-height: 1.85;
+    }
+    .twin-maps {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .map-mini {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 9.5;
+      background: #060b13;
+    }
+    .map-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease);
+    }
+    .map-mini:hover img { transform: scale(1.04); }
+    .map-mini-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 22px 18px;
+      background: linear-gradient(to top, rgba(5, 8, 14, 0.95), rgba(5, 8, 14, 0.35) 70%, transparent);
+    }
+    .map-mini-cap h4 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+    .map-mini-cap p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+    }
+
+    /* ================= ACT VI: CLOSING OATH & DOWNLOAD ================= */
+    .oath-section {
+      padding-bottom: 84px;
+      background: linear-gradient(to bottom, var(--bg), #060c16);
+    }
+    .oath-banner {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 176, 32, 0.3);
+      min-height: 440px;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(28px, 5vw, 56px);
+      margin-bottom: 42px;
+      box-shadow: 0 32px 86px rgba(0, 0, 0, 0.85);
+    }
+    .oath-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+    .oath-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 8, 14, 0.96) 0%, rgba(5, 8, 14, 0.45) 55%, rgba(5, 8, 14, 0.25) 100%);
+    }
+    .oath-text {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .oath-line {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+    }
+    .oath-sub {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-dim);
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .dl-card {
+      padding: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: linear-gradient(155deg, rgba(16, 24, 39, 0.92), rgba(8, 12, 20, 0.95));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .dl-card:hover {
+      border-color: rgba(255, 176, 32, 0.55);
+      transform: translateY(-2px);
+    }
+    .dl-card.win:hover { border-color: rgba(44, 224, 235, 0.55); }
+    .dl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .dl-os {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .dl-size {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      color: var(--solar);
+    }
+    .dl-card.win .dl-size { color: var(--rain); }
+    .dl-notes {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-dim);
+      line-height: 1.75;
+    }
+    .dl-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 3px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #080c12;
+      background: linear-gradient(95deg, var(--solar), var(--fire));
+    }
+    .dl-card.win .dl-btn {
+      background: linear-gradient(95deg, #62f0fa, #1ab7d6);
+    }
+    .lan-brief {
+      margin-top: 22px;
+      padding: 20px 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(10, 16, 27, 0.7);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--ink-dim);
+    }
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      margin: 0 2px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+    details.sha-box {
+      margin-top: 16px;
+      padding: 14px 20px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: rgba(5, 8, 14, 0.7);
+      font-size: 0.82rem;
+      color: var(--ink-mute);
+    }
+    details.sha-box summary { cursor: pointer; color: var(--ink-dim); font-weight: 600; }
+    details.sha-box pre {
+      margin: 12px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 46px;
+      font-size: 0.8rem;
+      color: var(--ink-mute);
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .thermal-rail { display: none; }
+      .container { width: min(var(--max), calc(100% - 48px)); }
+    }
+    @media (max-width: 1020px) {
+      .nav-links { display: none; }
+      .hero-telemetry { grid-template-columns: repeat(2, 1fr); }
+      .chapter-bar { grid-template-columns: repeat(3, 1fr); }
+      .story-beat, .story-beat.flip, .mech-grid, .roster-shell, .melaka-feature, .dl-grid, .twin-maps {
+        grid-template-columns: 1fr;
+      }
+      .story-beat.flip .story-visual, .story-beat.flip .story-copy { order: initial; }
+    }
+    @media (max-width: 640px) {
+      .chapter-bar { grid-template-columns: repeat(2, 1fr); }
+      .cooling-strip { grid-template-columns: 1fr; }
+      .mythic-tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="atmoCanvas" aria-hidden="true"></canvas>
+  <div id="redlineVignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a class="brand" href="#hero">
+      <span class="brand-mark">HEAT ROYALE</span>
+      <span class="brand-tag">V23.6.1 · CINEMA</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#trailer">电影宣发片</a>
+      <a href="#story">十一秒的雨</a>
+      <a href="#mechanics">体温机制</a>
+      <a href="#combat">出征与神话</a>
+      <a href="#world">暴雨倒影</a>
+    </nav>
+    <a class="nav-cta" href="#download">立即出征 · 下载</a>
+  </header>
+
+  <!-- Right Suit Thermal Telemetry Rail -->
+  <aside class="thermal-rail" aria-label="战衣体温进度">
+    <div class="rail-readout">
+      <div class="rail-temp" id="railTemp">36.5°C</div>
+      <div class="rail-phase" id="railPhase">序章 · 雨忆</div>
+    </div>
+    <div class="rail-body">
+      <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+      <div class="rail-dots" id="railDots">
+        <button class="rail-dot cool active" data-target="#hero" title="序幕"></button>
+        <button class="rail-dot" data-target="#trailer" title="电影宣发片"></button>
+        <button class="rail-dot cool" data-target="#story" title="十一秒的雨"></button>
+        <button class="rail-dot" data-target="#mechanics" title="体温机制"></button>
+        <button class="rail-dot" data-target="#combat" title="出征与神话"></button>
+        <button class="rail-dot cool" data-target="#world" title="暴雨倒影"></button>
+        <button class="rail-dot cool" data-target="#download" title="终章出征"></button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= ACT 0: HERO ================= -->
+    <section class="hero" id="hero" data-temp="36.5" data-phase="序幕 · 使命召唤">
+      <div class="hero-media">
+        <img class="hero-fallback" src="story-eclipse.jpg" alt="双子塔上空第二颗太阳升起" />
+        <video class="hero-video" autoplay muted loop playsinline poster="story-eclipse.jpg">
+          <source src="https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-Share.mp4" type="video/mp4" />
+        </video>
+        <div class="solar-corona" style="left: 26%; top: 44%;"></div>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="mission-kicker">
+          <span>四区造云计划</span>
+          <span>/</span>
+          <strong>双日炙烤 · 16 人极限高温竞技</strong>
+          <span>/</span>
+          <span>macOS &amp; WINDOWS</span>
+        </div>
+        <h1 class="hero-title-wrap" aria-label="HEAT ROYALE">
+          <span class="molten-host" id="heroHeatMolten" data-melt="0.88" data-heat="1.0" data-pad-bottom="0.46">HEAT</span>
+          <span class="title-royale-cool">ROYALE</span>
+        </h1>
+        <p class="hero-oath">谁能<span class="hot-word" style="font-size:1.12em;">战</span>到最后，雨就下在谁的家乡。</p>
+        <p class="hero-sub">
+          第二颗太阳升起后的第三年，全城造云机攒满一个月的电力，只够为一个街区降下一场雨。
+          这里没有血条，只有一路逼近 <strong>100°C</strong> 的战衣体温——扛住烈日灼烧，击溃对手，把那场迟到三年的雨带回家。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="heroPlayBtn" type="button">
+            <span>▶</span>
+            <span>观看 58 秒电影宣发片</span>
+          </button>
+          <a class="btn-ghost" href="#download">
+            <span>⬇</span>
+            <span>下载试玩版 V23.6.1</span>
+          </a>
+        </div>
+
+        <div class="hero-telemetry">
+          <div class="tele-cell">
+            <div class="tele-val cool">11 秒</div>
+            <div class="tele-lbl">三年前镇上最后一场雨</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-val hot">36.5°C → 100°C</div>
+            <div class="tele-lbl">体温即生死 · 过热即锁死淘汰</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-val">16 人 / 4 大区</div>
+            <div class="tele-lbl">支持 2–4 人局域网联机 + AI 补齐</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-val cool">实机实时倒影</div>
+            <div class="tele-lbl">双子塔 · 马六甲 · 兰卡威 · 仙本那</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT I: CINEMA TRAILER THEATER ================= -->
+    <section class="theater-section" id="trailer" data-temp="54.0" data-phase="首映 · 电影宣发片">
+      <div class="container">
+        <div class="theater-head reveal">
+          <div>
+            <div class="eyebrow hot">OFFICIAL CINEMA TRAILER</div>
+            <h2 class="section-title">《为一场雨而战》电影级实机宣发片</h2>
+            <p class="section-lead">
+              Unity 实机电影运镜 × 胶片分场景调色 × 空间声场混音。完整呈现三人冲锋、双神话满屏爆发，以及马六甲与吉隆坡暴雨落地的真实水洼倒影。建议佩戴耳机全屏观看。
+            </p>
+          </div>
+          <div class="theater-meta">
+            <span class="meta-pill">1080P · 30FPS · BT.709</span>
+            <span class="meta-pill">00:58.8 · −14 LUFS</span>
+            <span class="meta-pill">100% 实机引擎录制</span>
+          </div>
+        </div>
+
+        <div class="theater-frame reveal">
+          <!-- living-video-slot:cinema-trailer -->
+          <div class="theater-player-wrap">
+            <video id="cinemaVideo" controls playsinline preload="metadata" poster="hero-cover.jpg">
+              <source src="https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-Share.mp4" type="video/mp4" />
+            </video>
+            <div class="play-veil" id="playVeil">
+              <button class="play-orb" id="veilPlayBtn" type="button" aria-label="播放电影宣发片">▶</button>
+              <div class="play-hint">CLICK TO SCREEN · 建议戴耳机开启音效</div>
+            </div>
+          </div>
+
+          <div class="chapter-bar" id="chapterBar">
+            <button class="chapter-btn rain-cue active" data-time="0">
+              <span class="chapter-time">00:00</span>
+              <span class="chapter-name">雨的记忆</span>
+              <span class="chapter-desc">“下雨是什么声音啊？”</span>
+            </button>
+            <button class="chapter-btn" data-time="8.0">
+              <span class="chapter-time">00:08</span>
+              <span class="chapter-name">三人出征</span>
+              <span class="chapter-desc">俯冲牌楼 · 过桥跟拍</span>
+            </button>
+            <button class="chapter-btn" data-time="23.85">
+              <span class="chapter-time">00:24</span>
+              <span class="chapter-name">赤龙与孔雀</span>
+              <span class="chapter-desc">赤龙破阵连爆 · 孔雀开屏</span>
+            </button>
+            <button class="chapter-btn" data-time="27.6">
+              <span class="chapter-time">00:28</span>
+              <span class="chapter-name">恒星降临</span>
+              <span class="chapter-desc">双子塔日冕全屏爆发</span>
+            </button>
+            <button class="chapter-btn" data-time="32.7">
+              <span class="chapter-time">00:33</span>
+              <span class="chapter-name">阿波罗神降</span>
+              <span class="chapter-desc">追拍火球 · 街面爆燃</span>
+            </button>
+            <button class="chapter-btn rain-cue" data-time="45.65">
+              <span class="chapter-time">00:45</span>
+              <span class="chapter-name">雨落故乡</span>
+              <span class="chapter-desc">雨夜灯笼倒影 · 水洼涟漪</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT II: MISSION STORY ================= -->
+    <section class="story-section" id="story" data-temp="41.2" data-phase="序章 · 十一秒的雨">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">MISSION PROLOGUE · ELEVEN SECONDS OF RAIN</div>
+          <h2 class="section-title">我们不是为了赢而战，是为了把雨带回家</h2>
+          <p class="section-lead">
+            在《HEAT ROYALE》的世界里，每一发炽热的交火背后，都压着一整座干涸街区的期盼。这是 SUMMER 踏上起跑线的全部理由。
+          </p>
+        </div>
+
+        <div class="story-stack">
+          <article class="story-beat reveal">
+            <div class="story-visual">
+              <img src="story-eclipse.jpg" alt="午夜十二点双子塔上升起第二个太阳" />
+              <div class="story-stamp hot">00:00 · SECOND SUNRISE</div>
+            </div>
+            <div class="story-copy">
+              <div class="story-index hot">01</div>
+              <h3 class="story-quote">“三年前的一个晚上，我被热醒了。<br />窗户外头，又升起了一个<span class="hot-word">太阳</span>。”</h3>
+              <div class="story-en">OUTSIDE MY WINDOW, A SECOND SUN WAS RISING.</div>
+              <p class="story-body">
+                从那个午夜起，热带城市不再有真正的凉夜。沥青路面蒸腾着滚烫热浪，每一次云层聚集，雨水还没来得及落地就被炽热的空气彻底蒸干。
+              </p>
+            </div>
+          </article>
+
+          <article class="story-beat flip reveal">
+            <div class="story-visual">
+              <img src="story-drop.jpg" alt="最后一滴雨珠映出家乡的灯火" />
+              <div class="story-stamp">00:11 · THE LAST RAIN</div>
+            </div>
+            <div class="story-copy">
+              <div class="story-index">02</div>
+              <h3 class="story-quote">“镇上最后一场雨，只下了十一秒。<br />我都没来得及叫醒妹妹，雨就停了。”</h3>
+              <div class="story-en">IT LASTED JUST ELEVEN SECONDS.</div>
+              <p class="story-body">
+                后来妹妹总会在闷热的夜里轻声问：“姐姐，下雨是什么声音啊？”三年来，每一次被问起，姐姐都只能说“再等等”——其实连她自己，也快忘了雨打在砖面上的声音。
+              </p>
+            </div>
+          </article>
+
+          <article class="story-beat reveal">
+            <div class="story-visual">
+              <img src="story-question.jpg" alt="妹妹抱着小兔轻声询问下雨的声音" />
+              <div class="story-stamp">3 YEARS · CLOUD ENGINE</div>
+            </div>
+            <div class="story-copy">
+              <div class="story-index">03</div>
+              <h3 class="story-quote">“四个区花了三年造出造云机。<br />攒一个月的电，只够给一个区下雨。”</h3>
+              <div class="story-en">A MONTH'S POWER BRINGS RAIN TO JUST ONE DISTRICT.</div>
+              <p class="story-body">
+                稀缺的降雨成了最残酷的赌注。议会将造云机的开启权定为赛事奖品——只有真正扛住热浪、战到最后的人，才有资格把那片乌云引向自己的故乡。
+              </p>
+            </div>
+          </article>
+
+          <article class="story-beat flip reveal">
+            <div class="story-visual">
+              <img src="story-startingline.jpg" alt="十六名战士在烈日街头起跑线整装待发" />
+              <div class="story-stamp hot">16 FIGHTERS · 4 DISTRICTS</div>
+            </div>
+            <div class="story-copy">
+              <div class="story-index hot">04</div>
+              <h3 class="story-quote">“我们十六个人，每个区四个。<br />谁能战到最后，雨就下在谁的家乡。”</h3>
+              <div class="story-en">WHOEVER FIGHTS TO THE END BRINGS RAIN HOME.</div>
+              <p class="story-body">
+                发令枪响，热浪缩圈开启。没有退路，只有冲进滚烫的街区、在体温飙红的边缘绝地反杀——因为身后有一整个街区在仰望天空。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT III: TEMPERATURE MECHANICS ================= -->
+    <hr class="heat-seam" />
+    <section class="mech-section" id="mechanics" data-temp="86.0" data-phase="热战 · 过热超载">
+      <div class="heat-floor" aria-hidden="true"></div>
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow hot">CORE SURVIVAL SYSTEM · 36.5°C — 100°C</div>
+          <h2 class="section-title">没有血条，<span class="molten-host" data-melt="0.58" data-heat="0.96" data-pad-bottom="0.42">体温</span>就是你的<span class="hot-word">生死线</span></h2>
+          <p class="section-lead">
+            每挨一枪、每踏入一步热浪毒圈，你的战衣体温都在疯狂攀升。是躲进雨幕和冰饮里稳健降温，还是故意冲上 80°C 过热红线换取爆发反杀？拖动下方体温仪，实时感受战衣从冷静到熔毁的临界跃迁。
+          </p>
+        </div>
+
+        <div class="mech-grid reveal">
+          <div class="mech-stage hot-card-glow" id="mechStage">
+            <img class="mech-img" src="mech-alarm.jpg" alt="战衣腕表实时体温警报" />
+            <img class="mech-img locked-img" src="mech-locked.jpg" alt="到达一百度战衣锁死过热淘汰" />
+            <div class="mech-hud">
+              <div class="mech-hud-label" id="mechHudLabel">实 时 体 温</div>
+              <div class="mech-hud-num-wrap" id="mechNumWrap">
+                <div class="mech-hud-num molten-host" id="mechHudNum" data-melt="0.72" data-heat="0.86" data-pad-bottom="0.44">86°C</div>
+              </div>
+              <div class="mech-ticks" id="mechTicks" aria-hidden="true"></div>
+              <div class="mech-hud-status" id="mechHudStatus">REDLINE OVERDRIVE · 火力 +20%</div>
+            </div>
+          </div>
+
+          <div class="mech-panel">
+            <div>
+              <div class="sim-header">
+                <span class="sim-title">战衣体温交互模拟</span>
+                <span class="sim-hint">拖动或点击档位切换</span>
+              </div>
+              <input class="temp-slider" id="tempSlider" type="range" min="36.5" max="100" step="0.5" value="86" aria-label="战衣体温滑杆" />
+
+              <div class="preset-row" id="presetRow">
+                <button class="preset-btn cool" data-val="36.5" type="button">
+                  <strong>36.5°C</strong>
+                  <span>季风冷却 · 安全底温</span>
+                </button>
+                <button class="preset-btn" data-val="68" type="button">
+                  <strong>68.0°C</strong>
+                  <span>激烈交火 · 蒸汽预警</span>
+                </button>
+                <button class="preset-btn active" data-val="86" type="button">
+                  <strong>86.0°C</strong>
+                  <span>过热超载 · 输出 +20%</span>
+                </button>
+                <button class="preset-btn" data-val="100" type="button">
+                  <strong>100.0°C</strong>
+                  <span>战衣锁死 · 过热淘汰</span>
+                </button>
+              </div>
+
+              <div class="sim-readout-box" id="simBox">
+                <h4 id="simHeading">80.0°C – 99.9°C｜过热超载 REDLINE OVERDRIVE</h4>
+                <p id="simDesc">
+                  高风险高回报的刀尖时刻：战衣泛起灼红热光与浓密蒸汽，所有热能武器获得 +20% 额外升温伤害，同时视野边缘出现红线热浪警报——一击反杀，还是瞬间爆表，只在一念之间。
+                </p>
+              </div>
+            </div>
+
+            <div class="cooling-strip">
+              <div class="cool-pill">
+                <strong>冰镇拉茶 Teh Ais</strong>
+                <span>速饮瞬间 −25°C</span>
+              </div>
+              <div class="cool-pill">
+                <strong>煎蕊冰沙 Cendol</strong>
+                <span>暴冷 −45°C + 霜盾</span>
+              </div>
+              <div class="cool-pill">
+                <strong>季风雷阵雨 / 空调区</strong>
+                <span>全域持续降温喘息</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT IV: ROSTER & MYTHIC ULTIMATES ================= -->
+    <section class="combat-section" id="combat" data-temp="98.5" data-phase="神话 · 极热破阵">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow hot">STRIKE SQUAD · INDEPENDENT 3D MODELS</div>
+          <h2 class="section-title">三位独立建模战士，全火力出征</h2>
+          <p class="section-lead">
+            从脸部骨骼比例、神态节奏到专属热能装备，SUMMER、KEN、BRAN 均采用完全独立的 3D 基础网格精雕而成，支持单人出战或 2–4 人局域网并肩作战。
+          </p>
+        </div>
+
+        <div class="roster-shell reveal">
+          <div class="roster-stage">
+            <img class="roster-slide active" data-fighter="summer" src="hero-summer.jpg" alt="SUMMER 夕阳逆光实机特写" />
+            <img class="roster-slide" data-fighter="ken" src="hero-ken.jpg" alt="KEN 实机眼镜近景特写" />
+            <img class="roster-slide" data-fighter="bran" src="hero-bran.jpg" alt="BRAN 实机枪口火光仰拍" />
+            <div class="roster-badge">
+              <div class="roster-codename" id="fighterCode">SUMMER</div>
+              <div class="roster-role" id="fighterRole">DISTRICT RUNNER · 夜市突击手</div>
+            </div>
+          </div>
+
+          <div class="roster-controls">
+            <div class="fighter-tabs" id="fighterTabs">
+              <button class="fighter-tab active" data-fighter="summer" type="button">SUMMER</button>
+              <button class="fighter-tab" data-fighter="ken" type="button">KEN</button>
+              <button class="fighter-tab" data-fighter="bran" type="button">BRAN</button>
+            </div>
+
+            <div class="fighter-card">
+              <div>
+                <p class="fighter-quote" id="fighterQuote">“这回下雨，姐叫你。”</p>
+                <p class="fighter-desc" id="fighterDesc">
+                  为了对妹妹许下的承诺踏上赛场。身法轻盈、反应凌厉，擅长在街头掩体与空调区之间高速拉扯，利用高频热能压制撕开敌阵缺口。
+                </p>
+              </div>
+              <div class="fighter-specs" id="fighterSpecs">
+                <span class="spec-chip">默认领衔出战</span>
+                <span class="spec-chip">高速机动切入</span>
+                <span class="spec-chip">全热能武器精通</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mythic Ultimates -->
+        <div class="mythic-block reveal" style="position:relative;">
+          <div class="solar-corona" style="left: 50%; top: 36%; opacity: 0.58;"></div>
+          <div class="eyebrow hot">MYTHIC ULTIMATES · FULL-SCREEN SPECTACLE</div>
+          <h2 class="section-title"><span class="molten-host" data-melt="0.56" data-heat="1.0" data-pad-bottom="0.42">神话降临</span>：撕裂天空的<span class="hot-word">炽热</span>终极对决</h2>
+          <p class="section-lead">
+            当对局进入白热化，争夺场景中的神话武装即可释放足以改写战局的全屏终极技——从双子塔上空的日冕冲击波，到太阳神阿波罗掷出的炽焰陨星。
+          </p>
+
+          <div class="mythic-stage hot-card-glow">
+            <img class="mythic-slide active" data-myth="starfall" src="myth-starfall.jpg" alt="恒星降临双子塔上空日冕冲击波" />
+            <img class="mythic-slide" data-myth="apollo" src="myth-apollo.jpg" alt="太阳神阿波罗在双子塔后升起" />
+            <img class="mythic-slide" data-myth="dragon" src="myth-dragon.jpg" alt="赤龙破阵第一人称火焰冲击" />
+
+            <div class="mythic-overlay">
+              <div class="mythic-top-row">
+                <div>
+                  <div class="mythic-kicker" id="mythKicker">MYTHIC 01 · SOLAR CORONA</div>
+                  <h3 class="mythic-name" id="mythName">恒星降临 · 双子塔日冕冲击</h3>
+                  <p class="mythic-desc" id="mythDesc">
+                    双子塔天际骤然日蚀，一轮沸腾恒星撕开云层，全屏橙红日冕冲击波横扫整条街道，将对手瞬间推向 100°C 过热临界。
+                  </p>
+                </div>
+                <button class="mythic-jump" id="mythJumpBtn" data-time="27.6" type="button">
+                  ▶ 跳看宣发片 00:28 片段
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mythic-tabs" id="mythicTabs">
+            <button class="mythic-tab active" data-myth="starfall" type="button">
+              <strong>恒星降临</strong>
+              <span>00:28 · 全屏日冕热浪冲击</span>
+            </button>
+            <button class="mythic-tab" data-myth="apollo" type="button">
+              <strong>太阳神阿波罗</strong>
+              <span>00:33 · 神降金环与陨星爆燃</span>
+            </button>
+            <button class="mythic-tab" data-myth="dragon" type="button">
+              <strong>赤龙破阵 × 元素连招</strong>
+              <span>00:24 · 龙焰连爆 · 孔雀 · 紫雷 · 冰环</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT V: REAL WORLDS & RAIN REFLECTIONS ================= -->
+    <hr class="cool-seam" />
+    <section class="world-section" id="world" data-temp="36.5" data-phase="归雨 · 真实倒影">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">REAL-TIME WEATHER &amp; PLANAR REFLECTIONS</div>
+          <h2 class="section-title">当暴雨终于落下，每一滩积水都映出故乡的光</h2>
+          <p class="section-lead">
+            游戏内置实时动态天气与平面水洼反射着色系统。向右或向左拖动滑杆，直接对比同一条吉隆坡主街在<strong>烈日炙烤</strong>与<strong>季风暴雨落地</strong>时的实机画面变化。
+          </p>
+        </div>
+
+        <!-- Interactive Sun vs Rain Reflection Comparison Slider -->
+        <div class="compare-shell reveal">
+          <div class="compare-viewport" id="compareViewport">
+            <img class="compare-img" src="map-kl-sun.jpg" alt="晴空烈日下的吉隆坡 KOPI 88 主街实机画面" />
+            <div class="compare-after-wrap" id="compareAfter">
+              <img class="compare-img" src="map-kl-rain.jpg" alt="季风暴雨中的吉隆坡 KOPI 88 镜面水洼倒影实机画面" />
+            </div>
+            <div class="compare-tag sun">☀ 烈日炙烤 · +0.8°C/s 持续升温</div>
+            <div class="compare-tag rain">⛈ 季风暴雨 · 实时镜面水洼倒影 &amp; 全域降温</div>
+            <div class="compare-divider" id="compareDivider">
+              <div class="compare-knob">⇄</div>
+            </div>
+          </div>
+          <div class="compare-caption">
+            <span><strong>吉隆坡 · 双子塔主街（KOPI 88）</strong>：拖动中间滑杆，清晰观察地面石砖从干燥烈日切换为雨滴涟漪与 <strong>KOPI 88</strong> 招牌、灯笼的实时倒影。</span>
+            <button class="btn-ghost" style="padding: 8px 16px; font-size: 0.82rem;" id="jumpRainBtn" type="button">▶ 跳看宣发片 00:45 雨景段落</button>
+          </div>
+        </div>
+
+        <!-- Melaka Rainy Night Feature -->
+        <div class="melaka-feature reveal">
+          <div class="map-card-lg">
+            <img src="map-melaka-rain.jpg" alt="马六甲鸡场街雨夜实机水洼倒影，映出灯笼与教堂" />
+          </div>
+          <div class="map-card-info">
+            <div>
+              <div class="eyebrow">MELAKA · JONKER WALK</div>
+              <h3>马六甲 · 鸡场街雨夜与河岸</h3>
+              <p>
+                从暖金夕阳一路过渡到暴雨倾盆的蓝调夜色。湿滑的红砖路面实时倒映着 <strong>RIVER BATIK</strong>、<strong>NYONYA HOUSE</strong>、暖黄灯笼与荷兰红屋钟楼；穿过河桥时，河面与街面双平面反射同步渲染，每一次雨点落下都激起细腻水纹。
+              </p>
+            </div>
+            <div class="fighter-specs">
+              <span class="spec-chip" style="color: var(--rain); border-color: var(--line-rain); background: rgba(44,224,235,0.08);">双平面实时反射</span>
+              <span class="spec-chip" style="color: var(--rain); border-color: var(--line-rain); background: rgba(44,224,235,0.08);">动态昼夜与暴雨系统</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Langkawi & Semporna -->
+        <div class="twin-maps reveal">
+          <div class="map-mini">
+            <img src="map-langkawi.jpg" alt="兰卡威天空之桥实机场景" />
+            <div class="map-mini-cap">
+              <h4>兰卡威 · 天空之桥</h4>
+              <p>高空悬索桥、热带林冠与缆车站立体交火，依托山间雾池快速冷却战衣。</p>
+            </div>
+          </div>
+          <div class="map-mini">
+            <img src="map-semporna.jpg" alt="仙本那水上屋与碧海浅滩实机场景" />
+            <div class="map-mini-cap">
+              <h4>仙本那 · 水上屋海域</h4>
+              <p>木栈道与清澈浅滩交错，涉水作战可获得持续海域降温，打造完全不同的热战节奏。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT VI: CLOSING OATH & DOWNLOAD ================= -->
+    <section class="oath-section" id="download" data-temp="36.5" data-phase="誓言 · 立即出征">
+      <div class="container">
+        <div class="oath-banner reveal">
+          <img src="story-resolve.jpg" alt="SUMMER 睁开双眼，镜片里倒映出烈日双子塔" />
+          <div class="oath-text">
+            <div class="eyebrow hot">HEAT ROYALE · V23.6.1 PLAYABLE BUILD</div>
+            <h2 class="oath-line">“今早出门，我对她说——<br />这回下雨，姐叫你。”</h2>
+            <p class="oath-sub">下载 V23.6.1 桌面试玩版（已同步最新《十一秒的雨》“战”字字幕与全图联机修复），喊上队友，现在就为你的家乡赢下这一场雨。</p>
+          </div>
+        </div>
+
+        <div class="dl-grid reveal">
+          <div class="dl-card mac">
+            <div>
+              <div class="dl-top">
+                <div class="dl-os">macOS UNIVERSAL</div>
+                <div class="dl-size">220 MB · DMG</div>
+              </div>
+              <p class="dl-notes" style="margin-top: 12px;">
+                支持 macOS 12 及以上（Apple 芯片 &amp; Intel 通用架构）。打开 DMG 后将 <strong>Heat Royale 23.6.1.app</strong> 拖入「应用程序」即可运行。支持键鼠与 MacBook 触控板流畅瞄准。
+              </p>
+            </div>
+            <a class="dl-btn" href="https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Mac-Internal.dmg" target="_blank" rel="noopener">
+              <span>⬇ 下载 Mac 安装包（V23.6.1）</span>
+            </a>
+          </div>
+
+          <div class="dl-card win">
+            <div>
+              <div class="dl-top">
+                <div class="dl-os">WINDOWS x64</div>
+                <div class="dl-size">156 MB · SETUP.EXE</div>
+              </div>
+              <p class="dl-notes" style="margin-top: 12px;">
+                支持 Windows 10 / 11 64 位系统。运行安装程序后可自由选择安装目录，安装完成从桌面或开始菜单一键启动，内置完整开场动画与 4 张实景地图。
+              </p>
+            </div>
+            <a class="dl-btn" href="https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Windows-x64-Setup.exe" target="_blank" rel="noopener">
+              <span>⬇ 下载 Windows 安装包（V23.6.1）</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lan-brief reveal">
+          <div>
+            <strong>快速上手：</strong>
+            大厅按 <span class="kbd">K</span> 选 KEN · <span class="kbd">B</span> 选 BRAN · <span class="kbd">Enter</span> 单人开局 · <span class="kbd">J</span> 局域网 2–4 人建房/加入（AI 自动补齐 16 人） · 开场动画可按 <span class="kbd">Space</span> 跳过
+          </div>
+          <a href="https://github.com/toller892/heat-royale-gameplay/releases/tag/v23.6.1" target="_blank" rel="noopener" style="color: var(--rain); font-weight: 700;">
+            查看 GitHub Release 页面 →
+          </a>
+        </div>
+
+        <details class="sha-box reveal">
+          <summary>试玩版签名说明 &amp; V23.6.1 最新构建 SHA-256 校验值</summary>
+          <p style="margin: 10px 0 0; line-height: 1.75;">
+            当前为内部试玩版本：Mac 版仅做本地 ad-hoc 签名（未经 Apple 公证），Windows 安装包未签名，首次启动可能触发系统安全提示。请从官方仓库下载并核对校验值：
+          </p>
+          <pre>a134923b2503afa7583a7da787f918a0177172b17c0f84818d47b4d13c11ca0c  Heat-Royale-23.6.1-Mac-Internal.dmg
+6f9be5b3592f28ea203121349581969ca2ca14a82083392ba8ac3e6a0df1ca08  Heat-Royale-23.6.1-Windows-x64-Setup.exe</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong>HEAT ROYALE｜为一场雨而战</strong> · Kopi Arcade · V23.6.1 Cinema Launch Page</div>
+      <div>Trailer Music: “The Summoning” by Scott Buckley (CC BY 4.0) · Impact Sounds by Kenney (CC0)</div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      /* ========== 1. Scroll Reveal ========== */
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.14 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      /* ========== 2. Cinema Trailer Theater & Chapter Jumps ========== */
+      const video = document.getElementById('cinemaVideo');
+      const veil = document.getElementById('playVeil');
+      const veilBtn = document.getElementById('veilPlayBtn');
+      const heroPlayBtn = document.getElementById('heroPlayBtn');
+      const chapterBtns = [...document.querySelectorAll('.chapter-btn')];
+
+      function playTrailerAt(sec) {
+        const section = document.getElementById('trailer');
+        section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const start = () => {
+          if (typeof sec === 'number') video.currentTime = sec;
+          video.muted = false;
+          veil.classList.add('hidden');
+          video.play().catch(() => {});
+        };
+        if (video.readyState >= 1) start();
+        else {
+          video.addEventListener('loadedmetadata', start, { once: true });
+          video.load();
+        }
+      }
+
+      veilBtn.addEventListener('click', () => playTrailerAt(0));
+      veil.addEventListener('click', (e) => { if (e.target === veil) playTrailerAt(0); });
+      heroPlayBtn.addEventListener('click', () => playTrailerAt(0));
+      video.addEventListener('play', () => veil.classList.add('hidden'));
+      video.addEventListener('ended', () => veil.classList.remove('hidden'));
+
+      chapterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = parseFloat(btn.dataset.time || '0');
+          playTrailerAt(t);
+        });
+      });
+
+      video.addEventListener('timeupdate', () => {
+        const t = video.currentTime;
+        let activeIdx = 0;
+        chapterBtns.forEach((b, i) => {
+          if (t >= parseFloat(b.dataset.time) - 0.15) activeIdx = i;
+        });
+        chapterBtns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+      });
+
+      /* ========== 3. Interactive Temperature Simulator ========== */
+      const mechStage = document.getElementById('mechStage');
+      const mechNumWrap = document.getElementById('mechNumWrap');
+      const mechHudLabel = document.getElementById('mechHudLabel');
+      const mechHudNum = document.getElementById('mechHudNum');
+      const mechHudStatus = document.getElementById('mechHudStatus');
+      const mechTicks = document.getElementById('mechTicks');
+      const tempSlider = document.getElementById('tempSlider');
+      const presetBtns = [...document.querySelectorAll('.preset-btn')];
+      const simBox = document.getElementById('simBox');
+      const simHeading = document.getElementById('simHeading');
+      const simDesc = document.getElementById('simDesc');
+
+      // Build 31 crisp ticks
+      for (let i = 0; i < 31; i++) {
+        const d = document.createElement('span');
+        d.className = 'mech-tick' + (i % 5 === 0 ? ' major' : '');
+        mechTicks.appendChild(d);
+      }
+      const tickEls = [...mechTicks.children];
+
+      function renderTemp(val) {
+        const t = Math.max(36.5, Math.min(100, parseFloat(val)));
+        const frac = (t - 36.5) / 63.5;
+        const labelText = (t >= 99.8 ? '100' : t.toFixed(t % 1 === 0 ? 0 : 1)) + '°C';
+        mechStage.classList.toggle('is-locked', t >= 99.5);
+        if (window.__updateMechMolten) {
+          const heatLevel = Math.max(0, Math.min(1, (t - 42) / 56));
+          const meltLevel = Math.max(0, Math.min(1, (t - 64) / 34));
+          window.__updateMechMolten(labelText, heatLevel, meltLevel);
+        } else {
+          mechHudNum.textContent = labelText;
+        }
+
+        const litCount = Math.round(frac * tickEls.length);
+        tickEls.forEach((el, i) => {
+          el.classList.toggle('lit', i <= litCount);
+          el.classList.toggle('hot', i >= 22);
+        });
+
+        if (t >= 99.5) {
+          mechHudLabel.textContent = '过 热 淘 汰';
+          mechHudNum.style.color = '#f4efe6';
+          mechHudStatus.textContent = 'SUIT LOCKED · 100°C OUT';
+          mechHudStatus.style.color = '#ff5a5a';
+          mechHudStatus.style.borderColor = 'rgba(255,40,40,0.75)';
+          mechHudStatus.style.background = 'rgba(255,30,30,0.22)';
+          simBox.style.borderLeftColor = '#ff2233';
+          simHeading.textContent = '100.0°C｜战衣锁死 · 过热淘汰';
+          simDesc.textContent = '体温爆表瞬间触发蒸汽喷涌与清脆的过热警报，战衣强制锁死出局并掉落降温补给。撑到最后的唯一幸存者，将成为把雨带回故乡的胜者。';
+        } else if (t >= 80) {
+          mechHudLabel.textContent = '红 线 超 载';
+          mechHudNum.style.color = '#ff4d1a';
+          mechHudStatus.textContent = 'REDLINE OVERDRIVE · 火力 +20%';
+          mechHudStatus.style.color = '#ffb020';
+          mechHudStatus.style.borderColor = 'rgba(255,120,40,0.7)';
+          mechHudStatus.style.background = 'rgba(255,77,26,0.2)';
+          simBox.style.borderLeftColor = '#ff4d1a';
+          simHeading.textContent = '80.0°C – 99.9°C｜过热超载 REDLINE OVERDRIVE';
+          simDesc.textContent = '高风险高回报的刀尖时刻：战衣泛起灼红热光与浓密蒸汽，所有热能武器获得 +20% 额外升温伤害，同时视野边缘出现红线热浪警报——极限反杀还是瞬间爆表，只在一念之间。';
+        } else if (t >= 55) {
+          mechHudLabel.textContent = '实 时 体 温';
+          mechHudNum.style.color = '#ffb020';
+          mechHudStatus.textContent = 'COMBAT HEAT · 蒸汽上升';
+          mechHudStatus.style.color = '#ffca64';
+          mechHudStatus.style.borderColor = 'rgba(255,176,32,0.5)';
+          mechHudStatus.style.background = 'rgba(255,176,32,0.14)';
+          simBox.style.borderLeftColor = '#ffb020';
+          simHeading.textContent = '55.0°C – 79.9°C｜持续交火 · 热量累积';
+          simDesc.textContent = '烈日暴晒叠加敌方参巴枪、空调热风炮或火球余温，战衣开始冒出白汽。此时需要提前规划撤向商场空调区或留好冰镇拉茶，防止被对手一波打穿红线。';
+        } else {
+          mechHudLabel.textContent = '实 时 体 温';
+          mechHudNum.style.color = '#2ce0eb';
+          mechHudStatus.textContent = 'COOL ZONE · 季风冷却';
+          mechHudStatus.style.color = '#2ce0eb';
+          mechHudStatus.style.borderColor = 'rgba(44,224,235,0.55)';
+          mechHudStatus.style.background = 'rgba(44,224,235,0.14)';
+          simBox.style.borderLeftColor = '#2ce0eb';
+          simHeading.textContent = '36.5°C – 54.9°C｜安全底温 · 冷静蓄势';
+          simDesc.textContent = '立于季风暴雨、树荫或商场空调凉棚中，战衣体温快速回落至 36.5°C 安全基线。保存状态、拾取神话武器与冷却饮品，等待缩圈决战。';
+        }
+
+        presetBtns.forEach((b) => {
+          b.classList.toggle('active', Math.abs(parseFloat(b.dataset.val) - t) < 1.5);
+        });
+      }
+
+      tempSlider.addEventListener('input', (e) => renderTemp(e.target.value));
+      presetBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          tempSlider.value = b.dataset.val;
+          renderTemp(b.dataset.val);
+        });
+      });
+      renderTemp(86);
+
+      /* ========== 4. Fighter Roster Switcher ========== */
+      const fighters = {
+        summer: {
+          code: 'SUMMER',
+          role: 'DISTRICT RUNNER · 夜市突击手',
+          quote: '“这回下雨，姐叫你。”',
+          desc: '为了对妹妹许下的承诺踏上赛场。身法轻盈、反应凌厉，擅长在街头掩体与空调区之间高速拉扯，利用高频热能压制撕开敌阵缺口。',
+          specs: ['默认领衔出战', '高速机动切入', '全热能武器精通']
+        },
+        ken: {
+          code: 'KEN',
+          role: 'SOLAR MARKSMAN · 烈日聚光手',
+          quote: '“光线锁定的瞬间，胜负已经分晓。”',
+          desc: '冷静克制的远程战术专家，擅长占据双子塔周边与高台视野，用精准蓄力光束与节奏控温打乱对手阵型。大厅按 K 快速选用。',
+          specs: ['大厅快捷键 K', '远距聚光压制', '独立骨骼与表情']
+        },
+        bran: {
+          code: 'BRAN',
+          role: 'EXHAUST BREACHER · 热浪重装客',
+          quote: '“正面扛住这波热浪，把他们全轰出空调区。”',
+          desc: '自带强硬推进气质的近中距离爆破手，擅长热风冲击与正面压迫，将敌方小队强行逼入滚烫缩圈。大厅按 B 快速选用。',
+          specs: ['大厅快捷键 B', '近战强击退', '高抗热正面对枪']
+        }
+      };
+      const fighterTabs = [...document.querySelectorAll('.fighter-tab')];
+      const fighterSlides = [...document.querySelectorAll('.roster-slide')];
+      fighterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const id = tab.dataset.fighter;
+          const f = fighters[id];
+          fighterTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          fighterSlides.forEach((s) => s.classList.toggle('active', s.dataset.fighter === id));
+          document.getElementById('fighterCode').textContent = f.code;
+          document.getElementById('fighterRole').textContent = f.role;
+          document.getElementById('fighterQuote').textContent = f.quote;
+          document.getElementById('fighterDesc').textContent = f.desc;
+          document.getElementById('fighterSpecs').innerHTML = f.specs.map((s) => `<span class="spec-chip">${s}</span>`).join('');
+        });
+      });
+
+      /* ========== 5. Mythic Ultimate Switcher ========== */
+      const myths = {
+        starfall: {
+          kicker: 'MYTHIC 01 · SOLAR CORONA',
+          name: '恒星降临 · 双子塔日冕冲击',
+          desc: '双子塔天际骤然日蚀，一轮沸腾恒星撕开云层，全屏橙红日冕冲击波横扫整条街道，将对手瞬间推向 100°C 过热临界。',
+          time: 27.6,
+          btn: '▶ 跳看宣发片 00:28 片段'
+        },
+        apollo: {
+          kicker: 'MYTHIC 02 · APOLLO ASCENDANT',
+          name: '太阳神阿波罗 · 陨星坠落爆燃',
+          desc: '黄金神环自双子塔后升起，权杖蓄能掷出巨型太阳火球，呼啸掠过城景屋脊直砸地面目标圈，引爆整片炙热火海。',
+          time: 32.7,
+          btn: '▶ 跳看宣发片 00:33 片段'
+        },
+        dragon: {
+          kicker: 'SKILL COMBO · CRIMSON DRAGON & ELEMENTS',
+          name: '赤龙破阵 × 孔雀 · 紫雷 · 冰环 · 星鲸',
+          desc: '赤龙呼啸贯穿敌阵触发连锁爆破，孔雀开屏护盾、九天紫雷、极寒冰环与星鲸巨浪轮番接力，打出高密度的热血动作节奏。',
+          time: 23.85,
+          btn: '▶ 跳看宣发片 00:24 片段'
+        }
+      };
+      const mythTabs = [...document.querySelectorAll('.mythic-tab')];
+      const mythSlides = [...document.querySelectorAll('.mythic-slide')];
+      const mythJumpBtn = document.getElementById('mythJumpBtn');
+      mythTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const id = tab.dataset.myth;
+          const m = myths[id];
+          mythTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          mythSlides.forEach((s) => s.classList.toggle('active', s.dataset.myth === id));
+          document.getElementById('mythKicker').textContent = m.kicker;
+          document.getElementById('mythName').textContent = m.name;
+          document.getElementById('mythDesc').textContent = m.desc;
+          mythJumpBtn.dataset.time = String(m.time);
+          mythJumpBtn.textContent = m.btn;
+        });
+      });
+      mythJumpBtn.addEventListener('click', () => playTrailerAt(parseFloat(mythJumpBtn.dataset.time)));
+      document.getElementById('jumpRainBtn').addEventListener('click', () => playTrailerAt(45.65));
+
+      /* ========== 6. Sun vs Rain Puddle Reflection Comparison Slider ========== */
+      const cmpView = document.getElementById('compareViewport');
+      const cmpAfter = document.getElementById('compareAfter');
+      const cmpDiv = document.getElementById('compareDivider');
+      let dragging = false;
+      function setSplit(clientX) {
+        const rect = cmpView.getBoundingClientRect();
+        const pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+        cmpAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        cmpDiv.style.left = pct + '%';
+      }
+      cmpView.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        cmpView.setPointerCapture(e.pointerId);
+        setSplit(e.clientX);
+      });
+      cmpView.addEventListener('pointermove', (e) => { if (dragging) setSplit(e.clientX); });
+      cmpView.addEventListener('pointerup', () => { dragging = false; });
+      cmpView.addEventListener('pointercancel', () => { dragging = false; });
+
+      /* ========== 7. Scroll-Driven Thermal Telemetry & Dual Rain/Ember Canvas ========== */
+      const sections = [...document.querySelectorAll('main > section[data-temp]')];
+      const railTemp = document.getElementById('railTemp');
+      const railPhase = document.getElementById('railPhase');
+      const railFill = document.getElementById('railFill');
+      const railDots = [...document.querySelectorAll('.rail-dot')];
+      const navLinks = [...document.querySelectorAll('.nav-links a')];
+      const vignette = document.getElementById('redlineVignette');
+
+      let targetTemp = 36.5;
+      let currentTemp = 36.5;
+
+      railDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const el = document.querySelector(dot.dataset.target);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      function updateScrollSection() {
+        const mid = window.scrollY + window.innerHeight * 0.45;
+        let activeIdx = 0;
+        sections.forEach((sec, idx) => {
+          if (mid >= sec.offsetTop) activeIdx = idx;
+        });
+        const sec = sections[activeIdx];
+        targetTemp = parseFloat(sec.dataset.temp || '36.5');
+        railPhase.textContent = sec.dataset.phase || '';
+        railDots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+        const id = '#' + sec.id;
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+      window.addEventListener('scroll', updateScrollSection, { passive: true });
+      updateScrollSection();
+
+      // Atmospheric Canvas: monsoon rain when cool, glowing rising embers when hot
+      const canvas = document.getElementById('atmoCanvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0, ch = 0;
+      function resize() {
+        cw = canvas.width = window.innerWidth;
+        ch = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const drops = Array.from({ length: 78 }, () => ({
+        x: Math.random(), y: Math.random(),
+        len: 14 + Math.random() * 24,
+        speed: 0.42 + Math.random() * 0.65,
+        alpha: 0.12 + Math.random() * 0.25
+      }));
+      const embers = Array.from({ length: 82 }, () => ({
+        x: Math.random(), y: Math.random(),
+        r: 1.2 + Math.random() * 2.8,
+        speed: 0.055 + Math.random() * 0.16,
+        sway: Math.random() * Math.PI * 2,
+        alpha: 0.32 + Math.random() * 0.62
+      }));
+      const heatPlumes = Array.from({ length: 14 }, () => ({
+        x: Math.random(), y: Math.random(),
+        rx: 70 + Math.random() * 140,
+        ry: 120 + Math.random() * 180,
+        speed: 0.04 + Math.random() * 0.06,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      let lastTs = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+
+        currentTemp += (targetTemp - currentTemp) * Math.min(1, dt * 5);
+        const heatRatio = Math.max(0, Math.min(1, (currentTemp - 36.5) / 63.5));
+
+        railTemp.textContent = currentTemp.toFixed(1) + '°C';
+        railFill.style.height = (8 + heatRatio * 92).toFixed(1) + '%';
+        if (currentTemp >= 80) railTemp.style.color = '#ff4d1a';
+        else if (currentTemp >= 55) railTemp.style.color = '#ffb020';
+        else railTemp.style.color = '#2ce0eb';
+        vignette.classList.toggle('active', currentTemp >= 78);
+
+        ctx.clearRect(0, 0, cw, ch);
+
+        const rainStrength = Math.max(0, 1 - heatRatio * 1.45);
+        if (rainStrength > 0.02) {
+          ctx.lineWidth = 1;
+          for (const d of drops) {
+            d.y = (d.y + d.speed * dt) % 1;
+            d.x = (d.x - d.speed * 0.16 * dt + 1) % 1;
+            const x = d.x * cw, y = d.y * ch;
+            ctx.strokeStyle = `rgba(110, 232, 245, ${(d.alpha * rainStrength).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + d.len * 0.24, y - d.len);
+            ctx.stroke();
+          }
+        }
+
+        const fireStrength = Math.max(0.28, (heatRatio - 0.12) / 0.88);
+        if (fireStrength > 0.02) {
+          // Soft rising heat-haze thermal plumes when hot
+          if (heatRatio > 0.25) {
+            const plumeAlpha = 0.065 * ((heatRatio - 0.25) / 0.75);
+            for (const p of heatPlumes) {
+              p.y = (p.y - p.speed * dt + 1) % 1;
+              p.phase += dt * 1.4;
+              const px = p.x * cw + Math.sin(p.phase) * 26;
+              const py = p.y * ch;
+              const g = ctx.createRadialGradient(px, py, 0, px, py, p.ry);
+              g.addColorStop(0, `rgba(255, 118, 36, ${plumeAlpha.toFixed(3)})`);
+              g.addColorStop(0.55, `rgba(255, 58, 18, ${(plumeAlpha * 0.45).toFixed(3)})`);
+              g.addColorStop(1, 'rgba(255, 40, 12, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.ellipse(px, py, p.rx, p.ry, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          // Glowing rising sparks & embers (present subtly on Hero, blazing in combat acts!)
+          for (const e of embers) {
+            e.y = (e.y - e.speed * dt + 1) % 1;
+            e.sway += dt * 2.1;
+            const x = (e.x * cw + Math.sin(e.sway) * 22 + cw) % cw;
+            const y = e.y * ch;
+            const a = e.alpha * fireStrength * (0.65 + 0.35 * Math.sin(e.sway * 1.9));
+            const gCol = Math.round(125 + 85 * Math.sin(e.sway));
+            ctx.strokeStyle = `rgba(255, ${gCol}, 40, ${(a * 0.65).toFixed(3)})`;
+            ctx.lineWidth = Math.max(1, e.r * 0.75);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - Math.cos(e.sway) * 4, y + e.r * 4.5);
+            ctx.stroke();
+            ctx.fillStyle = `rgba(255, ${Math.min(255, gCol + 55)}, 120, ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, e.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      /* ========== 8. Real WebGL Viscous Molten Typography Engine ========== */
+      const VS_SRC = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+      const FS_SRC = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform sampler2D uSharp;
+        uniform sampler2D uSoft;
+        uniform vec2 uTexel;
+        uniform float uTime;
+        uniform float uMelt;
+        uniform float uHeat;
+        uniform float uGlyphTop;
+        uniform float uGlyphBot;
+        uniform float uMaxDrop;
+
+        float lobeProfile(float u, float t) {
+          float w1 = 0.5 + 0.5 * sin(u * 17.5 + 0.6 + sin(t * 0.28 + u * 4.2) * 0.34);
+          float w2 = 0.5 + 0.5 * sin(u * 29.0 - 1.15 - t * 0.15);
+          float w3 = 0.5 + 0.5 * cos(u * 10.2 + 2.1);
+          return 0.15 + 0.85 * pow(w1 * 0.54 + w2 * 0.28 + w3 * 0.18, 1.75);
+        }
+
+        vec2 sampleMolten(vec2 uv) {
+          float gy = clamp((uv.y - uGlyphTop) / max(0.001, uGlyphBot - uGlyphTop), 0.0, 2.0);
+          float lower = smoothstep(0.32, 0.92, gy);
+          float reach = uMaxDrop * uMelt * lobeProfile(uv.x, uTime) * lower;
+          float f = texture2D(uSoft, uv).a;
+          float depth = 0.0;
+          if (uMelt > 0.01 && reach > 0.001) {
+            for (int k = 1; k <= 14; k++) {
+              float frac = float(k) / 14.0;
+              float dy = frac * reach;
+              float sway = sin((uv.y - dy) * 24.0 - uTime * 1.05 + uv.x * 7.5) * 0.0016 * frac * uMelt;
+              vec2 p = vec2(clamp(uv.x + sway, 0.0, 1.0), clamp(uv.y - dy, 0.0, 1.0));
+              float s = texture2D(uSoft, p).a;
+              // Surface-tension necking & swollen rounded bottom meniscus
+              float neck = 1.0 - 0.16 * sin(frac * 3.14159);
+              float bulge = 1.0 + 0.17 * exp(-pow((frac - 0.86) / 0.18, 2.0));
+              float v = s * neck * bulge * (1.0 - frac * 0.28);
+              if (v > f) {
+                f = v;
+                depth = max(depth, frac * smoothstep(0.34, 0.72, s));
+              }
+            }
+          }
+          return vec2(f, depth);
+        }
+
+        vec3 blackbody(float x) {
+          vec3 c0 = vec3(0.36, 0.035, 0.01);
+          vec3 c1 = vec3(0.96, 0.20, 0.03);
+          vec3 c2 = vec3(1.00, 0.65, 0.11);
+          vec3 c3 = vec3(1.00, 0.96, 0.80);
+          vec3 a = mix(c0, c1, smoothstep(0.0, 0.36, x));
+          vec3 b = mix(a, c2, smoothstep(0.34, 0.72, x));
+          return mix(b, c3, smoothstep(0.68, 1.0, x));
+        }
+
+        vec3 frostMetal(float x) {
+          vec3 c0 = vec3(0.05, 0.30, 0.44);
+          vec3 c1 = vec3(0.16, 0.84, 0.90);
+          vec3 c2 = vec3(0.90, 0.99, 1.00);
+          return mix(mix(c0, c1, smoothstep(0.0, 0.55, x)), c2, smoothstep(0.55, 1.0, x));
+        }
+
+        void main() {
+          vec2 md = sampleMolten(vUv);
+          float f = md.x;
+          float depth = md.y;
+          float sharp = texture2D(uSharp, vUv).a;
+          float gy = clamp((vUv.y - uGlyphTop) / max(0.001, uGlyphBot - uGlyphTop), 0.0, 2.0);
+          float upperPreserve = 1.0 - smoothstep(0.30, 0.80, gy) * clamp(uMelt * 1.15, 0.0, 1.0);
+
+          // Crisp upper glyph seamlessly merged with surface-tension liquid lower field
+          float liquidMask = smoothstep(0.45, 0.56, f);
+          float alpha = clamp(max(sharp * upperPreserve, liquidMask), 0.0, 1.0);
+
+          // 3D liquid surface normal from smooth molten field gradient
+          vec2 e = uTexel * 2.2;
+          float fL = sampleMolten(vUv - vec2(e.x, 0.0)).x;
+          float fR = sampleMolten(vUv + vec2(e.x, 0.0)).x;
+          float fU = sampleMolten(vUv - vec2(0.0, e.y)).x;
+          float fD = sampleMolten(vUv + vec2(0.0, e.y)).x;
+          vec3 N = normalize(vec3((fL - fR) * 5.6, (fU - fD) * 5.6, 0.44));
+
+          // Internal heat convection & core thickness
+          float conv = 0.07 * sin(vUv.y * 18.0 + uTime * 1.45 + sin(vUv.x * 11.0)) * uHeat;
+          float thickness = smoothstep(0.44, 0.92, f);
+          float topHeat = mix(0.86, 0.62, clamp(gy, 0.0, 1.0));
+          float core = clamp(thickness * 0.72 + depth * 0.36 + topHeat * 0.24 + conv, 0.0, 1.0);
+
+          vec3 hotCol = blackbody(core);
+          vec3 coolCol = frostMetal(clamp(thickness * 0.75 + (1.0 - gy) * 0.25, 0.0, 1.0));
+          vec3 baseCol = mix(coolCol, hotCol, uHeat);
+
+          // Wet liquid specular highlight + warm under-rim bounce on hanging molten bulges
+          vec3 L1 = normalize(vec3(-0.38, -0.64, 0.66));
+          vec3 L2 = normalize(vec3(0.32, 0.72, 0.48));
+          float spec1 = pow(max(dot(N, L1), 0.0), 34.0) * (0.38 + 0.75 * uMelt);
+          float spec2 = pow(max(dot(N, L2), 0.0), 10.0) * 0.42 * uMelt * uHeat;
+          vec3 specCol = mix(vec3(0.85, 0.98, 1.0), vec3(1.0, 0.95, 0.76), uHeat);
+          vec3 rimCol = vec3(1.0, 0.46, 0.08);
+          vec3 lit = baseCol + specCol * spec1 + rimCol * spec2;
+
+          // Subtle dark scorched bevel near very edge for physical mass
+          float edgeBevel = smoothstep(0.44, 0.62, f);
+          lit *= mix(0.68, 1.06, edgeBevel);
+
+          // Radiant heat bloom outside solid silhouette (premultiplied additive)
+          float halo = pow(clamp(f * 1.08, 0.0, 1.0), 2.5) * (0.28 + 0.44 * uHeat);
+          vec3 haloCol = mix(vec3(0.14, 0.75, 0.86), vec3(1.0, 0.32, 0.05), uHeat);
+
+          vec3 outRgb = lit * alpha + haloCol * halo * (1.0 - alpha * 0.65);
+          float outA = clamp(alpha + halo * 0.6, 0.0, 1.0);
+          gl_FragColor = vec4(outRgb, outA);
+        }
+      `;
+
+      function compileShader(gl, type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(s));
+          return null;
+        }
+        return s;
+      }
+
+      function createMoltenInstance(host) {
+        const textSpan = document.createElement('span');
+        textSpan.className = 'molten-text-inner';
+        textSpan.textContent = host.textContent.trim();
+        host.textContent = '';
+        host.appendChild(textSpan);
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'molten-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        host.appendChild(canvas);
+
+        const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+        if (!gl) return null;
+
+        const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
+        const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
+        if (!vs || !fs) return null;
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+        const texSharp = gl.createTexture();
+        const texSoft = gl.createTexture();
+        [texSharp, texSoft].forEach((tex) => {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        });
+
+        const state = {
+          text: textSpan.textContent,
+          melt: parseFloat(host.dataset.melt || '0.75'),
+          heat: parseFloat(host.dataset.heat || '1.0'),
+          padBottomRatio: parseFloat(host.dataset.padBottom || '0.44'),
+          glyphTop: 0.12,
+          glyphBot: 0.66,
+          maxDrop: 0.28,
+          w: 1,
+          h: 1,
+          visible: true
+        };
+
+        const sharp2d = document.createElement('canvas');
+        const soft2d = document.createElement('canvas');
+
+        function rebuildGlyph() {
+          const cs = getComputedStyle(host);
+          const rect = textSpan.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) return;
+          const fontSize = parseFloat(cs.fontSize) || 64;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const padX = Math.max(18, Math.round(fontSize * 0.24));
+          const padTop = Math.max(14, Math.round(fontSize * 0.20));
+          const padBot = Math.max(24, Math.round(fontSize * state.padBottomRatio));
+
+          const cssW = Math.ceil(rect.width + padX * 2);
+          const cssH = Math.ceil(rect.height + padTop + padBot);
+          canvas.style.left = (-padX) + 'px';
+          canvas.style.top = (-padTop) + 'px';
+          canvas.style.width = cssW + 'px';
+          canvas.style.height = cssH + 'px';
+
+          const pw = Math.round(cssW * dpr);
+          const ph = Math.round(cssH * dpr);
+          canvas.width = sharp2d.width = soft2d.width = pw;
+          canvas.height = sharp2d.height = soft2d.height = ph;
+          state.w = pw;
+          state.h = ph;
+          state.glyphTop = padTop / cssH;
+          state.glyphBot = (padTop + rect.height) / cssH;
+          state.maxDrop = (padBot / cssH) * 0.86;
+
+          const fontSpec = `${cs.fontStyle} ${cs.fontWeight} ${fontSize * dpr}px ${cs.fontFamily}`;
+          const drawX = pw * 0.5;
+          const drawY = (padTop + rect.height * 0.48) * dpr;
+
+          const drawTo = (c2d, blurPx) => {
+            const g2 = c2d.getContext('2d');
+            g2.clearRect(0, 0, pw, ph);
+            g2.font = fontSpec;
+            if ('letterSpacing' in g2 && cs.letterSpacing && cs.letterSpacing !== 'normal') {
+              g2.letterSpacing = (parseFloat(cs.letterSpacing) * dpr) + 'px';
+            }
+            g2.textAlign = 'center';
+            g2.textBaseline = 'middle';
+            g2.fillStyle = '#ffffff';
+            g2.filter = blurPx > 0 ? `blur(${blurPx}px)` : 'none';
+            g2.fillText(state.text, drawX, drawY);
+            g2.filter = 'none';
+          };
+
+          drawTo(sharp2d, 0);
+          drawTo(soft2d, Math.max(2.6, fontSize * dpr * 0.048));
+
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.bindTexture(gl.TEXTURE_2D, texSharp);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sharp2d);
+          gl.bindTexture(gl.TEXTURE_2D, texSoft);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, soft2d);
+          host.classList.add('gl-ready');
+        }
+
+        const uSharpLoc = gl.getUniformLocation(prog, 'uSharp');
+        const uSoftLoc = gl.getUniformLocation(prog, 'uSoft');
+        const uTexelLoc = gl.getUniformLocation(prog, 'uTexel');
+        const uTimeLoc = gl.getUniformLocation(prog, 'uTime');
+        const uMeltLoc = gl.getUniformLocation(prog, 'uMelt');
+        const uHeatLoc = gl.getUniformLocation(prog, 'uHeat');
+        const uTopLoc = gl.getUniformLocation(prog, 'uGlyphTop');
+        const uBotLoc = gl.getUniformLocation(prog, 'uGlyphBot');
+        const uDropLoc = gl.getUniformLocation(prog, 'uMaxDrop');
+        const aPosLoc = gl.getAttribLocation(prog, 'aPos');
+
+        function draw(sec) {
+          if (!state.visible || state.w < 2) return;
+          gl.viewport(0, 0, state.w, state.h);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.useProgram(prog);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.enableVertexAttribArray(aPosLoc);
+          gl.vertexAttribPointer(aPosLoc, 2, gl.FLOAT, false, 0, 0);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, texSharp);
+          gl.uniform1i(uSharpLoc, 0);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, texSoft);
+          gl.uniform1i(uSoftLoc, 1);
+          gl.uniform2f(uTexelLoc, 1 / state.w, 1 / state.h);
+          gl.uniform1f(uTimeLoc, sec);
+          gl.uniform1f(uMeltLoc, state.melt);
+          gl.uniform1f(uHeatLoc, state.heat);
+          gl.uniform1f(uTopLoc, state.glyphTop);
+          gl.uniform1f(uBotLoc, state.glyphBot);
+          gl.uniform1f(uDropLoc, state.maxDrop);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        const visObs = new IntersectionObserver((ents) => {
+          state.visible = ents[0].isIntersecting;
+        }, { rootMargin: '120px' });
+        visObs.observe(host);
+
+        return {
+          host,
+          rebuildGlyph,
+          draw,
+          update(text, heat, melt) {
+            const changed = text !== state.text;
+            state.text = text;
+            state.heat = heat;
+            state.melt = melt;
+            if (changed) {
+              textSpan.textContent = text;
+              rebuildGlyph();
+            }
+          }
+        };
+      }
+
+      const moltenInstances = [...document.querySelectorAll('.molten-host')]
+        .map(createMoltenInstance)
+        .filter(Boolean);
+
+      const mechInst = moltenInstances.find((m) => m.host.id === 'mechHudNum');
+      if (mechInst) {
+        window.__updateMechMolten = (text, heat, melt) => mechInst.update(text, heat, melt);
+        renderTemp(tempSlider.value);
+      }
+
+      const initAllMolten = () => moltenInstances.forEach((m) => m.rebuildGlyph());
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          initAllMolten();
+          setTimeout(initAllMolten, 350);
+        });
+      } else {
+        setTimeout(initAllMolten, 250);
+      }
+      window.addEventListener('resize', () => {
+        clearTimeout(window.__mResize);
+        window.__mResize = setTimeout(initAllMolten, 150);
+      });
+
+      function moltenLoop(now) {
+        const sec = now * 0.001;
+        for (const m of moltenInstances) m.draw(sec);
+        requestAnimationFrame(moltenLoop);
+      }
+      requestAnimationFrame(moltenLoop);
+    })();
+  </script>
+</body>
+</html>
