@@ -1,0 +1,23 @@
+HEAT ROYALE　｜　为一场雨而战
+Kopi Arcade
+
+画面来自 HEAT ROYALE 的 Unity 引擎内编排拍摄、武器检视录屏与开场故事《十一秒的雨》。
+片中对白沿用游戏内的中文配音。战斗场面为宣传片单独设计了机位、走位与灯光。
+
+Music credit for the video description
+
+‘The Summoning’ by Scott Buckley – released under CC BY 4.0.
+www.scottbuckley.com.au
+https://www.scottbuckley.com.au/library/the-summoning/
+https://creativecommons.org/licenses/by/4.0/
+Excerpt from 02:26.53 to 03:25.33, edited with fades, EQ and mix automation.
+
+Sound and artwork
+
+HEAT ROYALE weapon effects, ambience and original trailer sound design
+Impact Sounds by Kenney, CC0 1.0
+https://kenney.nl/assets/impact-sounds
+
+HEAT ROYALE • Eleven Seconds of Rain
+Original story and AI-assisted illustrated keyframes
+Mandarin dialogue from the game, synthesized with Qwen3-TTS
