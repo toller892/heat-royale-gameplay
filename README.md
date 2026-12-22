@@ -14,6 +14,16 @@
 
 ---
 
+## 实机高清宣发海报集（1920×1080）
+
+| 01 · 神话军械与武器工艺 | 02 · 独立角色雕琢 |
+| :---: | :---: |
+| [![神话军械 · 武器工艺](promo-23.6.1/posters/poster-weapons.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/posters/poster-weapons.jpg) | [![独立角色雕琢 · 三位出征者](promo-23.6.1/posters/poster-characters.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/posters/poster-characters.jpg) |
+| **03 · 场景细腻度与地标材质** | **04 · 光影剧场与暴雨倒影** |
+| [![场景细腻度 · 砖石木纹与热带地标](promo-23.6.1/posters/poster-craft.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/posters/poster-craft.jpg) | [![光影剧场 · 从双日烈焰到暴雨倒影](promo-23.6.1/posters/poster-lighting.jpg)](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/posters/poster-lighting.jpg) |
+
+---
+
 ## 核心玩法与设计亮点
 
 - **体温即生死（无传统血条）**：第二颗太阳升起三年后，全城造云机积攒一个月电力只够为一个街区降下一场雨。选手战衣体温从 **36.5°C** 一路飙升至 **100°C**——暴晒、交火与持续冲刺都会推高体温，逼近 100°C 触发过热锁死淘汰；利用阴影、雾池、浅海与季风暴雨快速降温，把雨带回家乡。
