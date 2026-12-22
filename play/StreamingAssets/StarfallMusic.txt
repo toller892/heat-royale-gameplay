@@ -1,0 +1,11 @@
+HEAT ROYALE  /  Starfall music
+
+'The Summoning' by Scott Buckley - released under CC-BY 4.0.
+www.scottbuckley.com.au
+Source — https://www.scottbuckley.com.au/library/the-summoning/
+License — https://creativecommons.org/licenses/by/4.0/
+
+This game uses a ten-second stereo excerpt starting at 02:47.340.
+The excerpt was edited for length, equalization, dynamics and fades.
+The game mixes the excerpt with its own sound effects at runtime.
+Please keep the music credit in the description of uploaded gameplay videos.

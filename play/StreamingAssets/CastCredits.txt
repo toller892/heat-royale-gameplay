@@ -1,0 +1,49 @@
+HEAT ROYALE / PROTOTYPE 07.1
+Characters and animation
+
+Art and original rig by Quaternius
+Universal Base Characters [Standard], free edition
+https://quaternius.com/packs/universalbasecharacters.html
+https://quaternius.itch.io/universal-base-characters
+Original notice is in UBC-CC0.txt
+Used Superhero Male and Female, Eyes, Eyebrows, Hair Buzzed, Buns,
+Simple Parted, skin, iris and hair textures.
+07 also uses the male and female skin roughness maps and five normal maps
+(male and female skin, eyes, and both hairstyles) from the same CC0 pack.
+
+Original motion by Quaternius
+Universal Animation Library [Standard], free edition
+https://quaternius.com/packs/universalanimationlibrary.html
+https://quaternius.itch.io/universal-animation-library
+Original notice is in UAL-CC0.txt
+Used idle, walk, forward jog, sprint, pistol poses, takeoff, airborne loop and
+landing retargeted to both skeletons. The project adds eleven custom facial
+blend shapes, directional foot placement, 64 derived walking and running cycles,
+weapon-specific two-hand constraints and a procedural magazine exchange.
+
+These source assets were released under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Game adaptations include stylized proportions and expressions, streetwear,
+equipment, footwear, skinned first-person hands and wristbands, on-body weapon and drink
+placement, elbow and wrist constraints, shaders and portrait rendering.
+
+Additional playable rivals in 07.1
+Original assets by Quaternius, CC0 1.0 Universal.
+https://quaternius.com/
+https://huggingface.co/datasets/codepawl/quaternius-glb
+GLB mirror revision 9e12c244ad281d644b94e01f23c07bc0f4b46709.
+All 15 source meshes are included under ArtSource/Rivals in the project.
+See ModelSources.json for per-file records.
+Animated Men / Male Casual · MANGO
+Animated Women / Female Casual · KAYA
+Cyberpunk Game Kit / Character · PEPPER
+Animated Mechs / George, Stan, Mike · TOAST, PAPAYA, MINT
+RPG Characters / Ranger, Cleric, Monk, Warrior, Rogue, Wizard
+    · BASIL, LYCHEE, MOCHI, PANDAN, WASABI, COCO
+Animated Robot / Robot · SAGO
+Animated Alien / Alien · LIME
+Knight Character / KnightCharacter and Helmet1 · GINGER
+Adaptations include bone retargeting, equipment, team paint and custom materials.
+The 15 rivals reuse locomotion and first-person glove rigs. They do not
+include the 11 facial blendshapes of the three original runners.

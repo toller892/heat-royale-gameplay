@@ -1,0 +1,15 @@
+HEAT ROYALE    /    Eleven Seconds of Rain    /    十一秒的雨
+Opening cinematic    /    2094–2097
+
+'The Fury' by Scott Buckley - released under CC-BY 4.0.
+www.scottbuckley.com.au
+Original recording https://www.scottbuckley.com.au/library/the-fury/
+License https://creativecommons.org/licenses/by/4.0/
+Continuous excerpt 00:01.21–01:55.21. Edited with fades, EQ and mix automation.
+Retain this attribution when sharing recordings of the cinematic.
+
+Impact Sounds by Kenney, CC0. https://kenney.nl/assets/impact-sounds
+Original fiction. AI-assisted painted keyframes.
+Mandarin dialogue synthesized locally with Qwen3-TTS 1.7B.
+SUMMER — original voice B (VoiceDesign and Base).
+Little sister — Serena (CustomVoice).

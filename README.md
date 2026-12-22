@@ -8,6 +8,7 @@
 
 ### 立即体验与下载
 
+- **🎮 免安装浏览器直玩 3D 网页版（Unity 6 WebGL）**：https://toller892.github.io/heat-royale-gameplay/play/
 - **🔥 电影级交互宣发官网（免登录公开访问）**：https://toller892.github.io/heat-royale-gameplay/
 - **💻 下载试玩版 V23.6.1**：[macOS Universal（DMG · 220 MB）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Mac-Internal.dmg)　·　[Windows x64（Setup.exe · 156 MB）](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Windows-x64-Setup.exe)　·　[Release 校验值与说明](https://github.com/toller892/heat-royale-gameplay/releases/tag/v23.6.1)
 - **🎬 电影版宣发片 & 开场动画**：[在线直播（38.6 MB 流媒体版）](https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/trailer-cinema.mp4)　·　[转发版 53 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-Share.mp4)　·　[1080p 母带 175 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-Bring-the-Rain-Home-Cinema-1080p.mp4)　·　[完整开场《十一秒的雨》118 MB](https://github.com/toller892/heat-royale-gameplay/releases/download/v23.6.1/Heat-Royale-23.6.1-Full-Opening.mp4)

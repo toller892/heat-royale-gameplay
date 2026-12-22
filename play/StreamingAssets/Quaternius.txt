@@ -1,0 +1,23 @@
+HEAT ROYALE  /  PROTOTYPE 06.1
+Environment models by Quaternius, CC0 1.0 Universal
+Ultimate Food Pack     https://quaternius.com/packs/ultimatefood.html
+Furniture Pack         https://quaternius.com/packs/furniture.html
+Ultimate Nature Pack   https://quaternius.com/packs/ultimatenature.html
+
+Only a selection of static meshes is included. The runtime versions are normalized,
+recolored and combined with the original city. The Unity source archive contains
+the selected FBX originals and the editor conversion tool.
+
+------------------------------------------------------
+LowPoly Models by @Quaternius
+Consider supporting me on Patreon, even $1 helps me a lot!
+
+https://www.patreon.com/quaternius
+-------------------------------------------------------
+
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+

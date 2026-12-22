@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEAT ROYALE｜在线试玩 V23.6.1 — 3D 热带高温生存竞技</title>
+  <meta name="description" content="免安装浏览器直玩 HEAT ROYALE V23.6.1 Unity 3D 完整单人实机试玩版：吉隆坡双子塔、马六甲、兰卡威、仙本那四张实景地图，36.5°C→100°C 体温生存机制与神话大招。" />
+  <meta name="theme-color" content="#05080e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HEAT ROYALE｜在线直玩 V23.6.1（WebGL 3D 实机版）" />
+  <meta property="og:description" content="谁能战到最后，雨就下在谁的家乡。浏览器免安装直玩 16 人 3D 高温生存竞技！" />
+  <meta property="og:image" content="https://toller892.github.io/heat-royale-gameplay/promo-23.6.1/hero-cover.jpg" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --panel: rgba(9, 14, 24, 0.94);
+      --ink: #f4efe6;
+      --ink-dim: rgba(244, 239, 230, 0.72);
+      --fire: #ff4d1a;
+      --solar: #ffb020;
+      --rain: #2ce0eb;
+      --line: rgba(244, 239, 230, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .shell {
+      display: grid;
+      grid-template-rows: 48px minmax(0, 1fr);
+      width: 100vw; height: 100vh;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      z-index: 20;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; white-space: nowrap;
+      font-weight: 800; letter-spacing: 0.04em;
+    }
+    .brand .hot {
+      background: linear-gradient(90deg, #ffca68, #ff4d1a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .pill {
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(44, 224, 235, 0.14); border: 1px solid rgba(44, 224, 235, 0.42);
+      color: #74f7ff; font-size: 11px; font-weight: 700;
+    }
+    .controls-hint {
+      display: flex; align-items: center; gap: 10px; overflow: hidden;
+      color: var(--ink-dim); font-size: 12px; white-space: nowrap;
+    }
+    .kbd {
+      display: inline-block; padding: 1px 6px; border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffd070; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; font-weight: 700; margin-right: 3px;
+    }
+    .actions { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05); color: var(--ink);
+      text-decoration: none; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: rgba(255, 176, 32, 0.55); background: rgba(255, 176, 32, 0.12); }
+    .btn.primary {
+      background: linear-gradient(90deg, #ff541e, #ffa824);
+      border-color: transparent; color: #160702;
+    }
+    .btn.primary:hover { filter: brightness(1.08); }
+
+    .stage {
+      position: relative; width: 100%; height: 100%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 40%, #10192b 0%, #05080f 75%);
+      overflow: hidden;
+    }
+    #unity-canvas {
+      width: 100%; height: 100%;
+      display: block; outline: none; background: #05080f;
+    }
+
+    /* Loading Overlay */
+    .loader {
+      position: absolute; inset: 0; z-index: 15;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px; text-align: center;
+      background:
+        linear-gradient(180deg, rgba(5, 8, 15, 0.82) 0%, rgba(5, 8, 15, 0.94) 100%),
+        url('loading-bg.jpg') center/cover no-repeat;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-card {
+      width: min(560px, 92vw);
+      padding: 30px 32px;
+      border-radius: 16px;
+      background: rgba(8, 13, 24, 0.86);
+      border: 1px solid rgba(255, 150, 72, 0.34);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(12px);
+    }
+    .loader-kicker {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--rain);
+      margin-bottom: 10px;
+    }
+    .loader-title {
+      font-size: 32px; font-weight: 900; line-height: 1.15;
+      background: linear-gradient(90deg, #fff5df, #ffbe55 55%, #ff541e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .loader-sub {
+      margin-top: 8px; font-size: 14px; color: var(--ink-dim); line-height: 1.6;
+    }
+    .bar-wrap {
+      margin-top: 22px; height: 10px; width: 100%;
+      border-radius: 999px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .bar-fill {
+      height: 100%; width: 2%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d1a 0%, #ffb020 55%, #2ce0eb 100%);
+      transition: width 0.18s ease-out;
+    }
+    .bar-meta {
+      margin-top: 10px; display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--ink-dim); font-variant-numeric: tabular-nums;
+    }
+    .loader-tip {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+      font-size: 12.5px; color: rgba(244, 239, 230, 0.66); line-height: 1.6;
+    }
+    .err-box {
+      display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(255, 52, 68, 0.16); border: 1px solid rgba(255, 72, 88, 0.45);
+      color: #ffb8be; font-size: 13px; text-align: left; line-height: 1.55;
+    }
+    @media (max-width: 1120px) { .controls-hint { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span><span class="hot">HEAT</span> ROYALE｜为一场雨而战</span>
+        <span class="pill">V23.6.1 WEBGL 在线试玩</span>
+      </div>
+      <div class="controls-hint">
+        <span><span class="kbd">WASD</span>移动</span>
+        <span><span class="kbd">鼠标</span>瞄准/开火</span>
+        <span><span class="kbd">F</span>冰青柠降温</span>
+        <span><span class="kbd">C</span>神话大招</span>
+        <span><span class="kbd">K/B</span>切角色</span>
+        <span><span class="kbd">ESC</span>释放鼠标</span>
+      </div>
+      <div class="actions">
+        <button class="btn" id="fsBtn" type="button">⛶ 全屏</button>
+        <a class="btn" href="../promo-23.6.1/">← 宣发官网</a>
+        <a class="btn primary" href="https://github.com/toller892/heat-royale-gameplay/releases/tag/v23.6.1" target="_blank" rel="noopener">⬇ 桌面联机版</a>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas id="unity-canvas" tabindex="0"></canvas>
+      <div class="loader" id="loader">
+        <div class="loader-card">
+          <div class="loader-kicker">UNITY 6 REALTIME 3D · BROWSER EDITION</div>
+          <div class="loader-title">正在启动 3D 高温战场</div>
+          <div class="loader-sub">谁能战到最后，雨就下在谁的家乡。<br />首次加载将缓存 3D 地图与角色资源，请稍候片刻…</div>
+          <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
+          <div class="bar-meta">
+            <span id="statusText">正在下载实机资源包…</span>
+            <span id="pctText">0%</span>
+          </div>
+          <div class="loader-tip">
+            提示：网页版完整支持 <strong>4 张实景地图 · 3 位角色 · 16 人单人对战 · 神话大招</strong>（点击画面即可锁定/操控视角，笔记本触控板同样支持）；如需 <strong>2–4 人局域网开黑</strong> 请点击右上角下载 Mac / Windows 正式版。
+          </div>
+          <div class="err-box" id="errBox"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="Build/WebGL.loader.js"></script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('unity-canvas');
+      const loader = document.getElementById('loader');
+      const barFill = document.getElementById('barFill');
+      const statusText = document.getElementById('statusText');
+      const pctText = document.getElementById('pctText');
+      const errBox = document.getElementById('errBox');
+      const fsBtn = document.getElementById('fsBtn');
+
+      const config = {
+        dataUrl: "Build/WebGL.data.unityweb",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb",
+        codeUrl: "Build/WebGL.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Kopi Arcade",
+        productName: "Heat Royale 23.6.1 Web",
+        productVersion: "23.6.1",
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      };
+
+      canvas.addEventListener('pointerdown', () => canvas.focus());
+
+      if (typeof createUnityInstance !== 'function') {
+        errBox.style.display = 'block';
+        errBox.textContent = 'WebGL 加载器未能初始化，请刷新页面或直接下载桌面正式版体验。';
+        return;
+      }
+
+      createUnityInstance(canvas, config, (progress) => {
+        const pct = Math.max(2, Math.min(100, Math.round(progress * 100)));
+        barFill.style.width = pct + '%';
+        pctText.textContent = pct + '%';
+        if (pct < 85) statusText.textContent = '正在下载并解压 3D 地图与角色资源…';
+        else if (pct < 100) statusText.textContent = '正在编译 WebGL 着色器并初始化引擎…';
+        else statusText.textContent = '进入大厅…';
+      }).then((unityInstance) => {
+        window.__unityInstance = unityInstance;
+        loader.classList.add('hidden');
+        canvas.focus();
+        fsBtn.addEventListener('click', () => {
+          try { unityInstance.SetFullscreen(1); } catch (_) {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else document.getElementById('stage').requestFullscreen?.();
+          }
+        });
+      }).catch((err) => {
+        errBox.style.display = 'block';
+        errBox.innerHTML = '<strong>WebGL 启动失败：</strong>' + String(err) +
+          '<br />建议使用桌面版 Chrome / Edge / Safari 并开启硬件加速，或点击右上角下载 Mac / Windows 桌面正式版。';
+        statusText.textContent = '启动失败';
+      });
+    })();
+  </script>
+</body>
+</html>
