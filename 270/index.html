@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26140f">
+<title>神谕之矛 · 神明降临 | HEAT ROYALE V27.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;color:#fff9f2;background:radial-gradient(ellipse at 78% 6%,#653219,transparent 54%),#120e13;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,1100px);padding:clamp(15px,3vw,34px)}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+b{font-size:14px;letter-spacing:.13em;font-style:italic;font-weight:950}
+b span{color:#ffce56}small{font:600 12px monospace;color:#cad0e7}
+h1{font-size:clamp(24px,4.5vw,42px);line-height:1.16;margin:16px 0 22px;letter-spacing:.01em}
+h1 span{color:#ffd778}
+video{display:block;width:100%;aspect-ratio:16/9;background:#08090d;box-shadow:0 14px 64px #06051066;border-radius:10px;outline:1px solid #ffffff25}
+nav{margin:19px 0 20px;justify-content:start}
+a{color:#ffdc94;text-underline-offset:.24em}
+nav a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 20px;font-size:15px;color:#e1e0ef;font-weight:650;text-decoration:none;border-radius:8px;background:#39242a}
+nav a[aria-current=true]{background:#ffd474;color:#271104}
+nav a:hover{filter:brightness(1.14)}
+a:focus-visible{outline:3px solid white;outline-offset:4px}
+footer{border-top:1px solid #ffffff22;padding-top:15px;font-size:14px;color:#b8bbd3}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><b><span>HEAT</span> ROYALE</b><small>V27.0 &nbsp; / &nbsp; 1080p 60fps</small></header>
+<h1>神谕之矛 <span>· 神明降临</span></h1>
+<video id="movie" aria-label="神谕之矛第一人称" controls playsinline preload="auto" src="https://github.com/toller892/heat-royale-gameplay/releases/download/video-v27.0/V27.0-Oracle-Spear.mp4#t=0.001"></video>
+<nav aria-label="切换视角">
+<a href="https://github.com/toller892/heat-royale-gameplay/releases/download/video-v27.0/V27.0-Oracle-Spear.mp4" data-view="1" aria-current="true">第一人称</a>
+<a href="https://github.com/toller892/heat-royale-gameplay/releases/download/video-v27.0/V27.0-Oracle-Spear-Orbit.mp4" data-view="3">第三人称</a>
+</nav>
+<p id="err" role="alert" hidden>视频未加载。请在浏览器中打开 <a href="https://github.com/toller892/heat-royale-gameplay/releases/download/video-v27.0/V27.0-Oracle-Spear.mp4">第一人称</a> 或 <a href="https://github.com/toller892/heat-royale-gameplay/releases/download/video-v27.0/V27.0-Oracle-Spear-Orbit.mp4">第三人称</a>。</p>
+<footer><span>00:04 检视开始　00:15.7 神明点触　00:16.8 金羽展开</span><a href="https://github.com/toller892/heat-royale-gameplay/releases/tag/video-v27.0">下载原片 ↗</a></footer>
+</main>
+<script>
+const movie=document.querySelector('#movie'),error=document.querySelector('#err'),views=document.querySelectorAll('nav a');
+movie.addEventListener('error',()=>error.hidden=false);
+movie.addEventListener('loadeddata',()=>error.hidden=true);
+function select(link,play) {
+  if(!link.hasAttribute('aria-current')){
+    const at=movie.ended?0:movie.currentTime;
+    views.forEach(a=>a.removeAttribute('aria-current'));
+    link.setAttribute('aria-current','true');
+    movie.setAttribute('aria-label','神谕之矛'+link.textContent);
+    movie.src=link.href;
+    if(at>0)movie.currentTime=at;
+  }
+  if(play)movie.play().catch(()=>{});
+  history.replaceState(null,'','#'+link.dataset.view);
+}
+views.forEach(link=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  select(link,true);
+}));
+if(location.hash==='#3')select(views[1],false);
+</script>
+</body></html>
